@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#f4efe5"/>
+  <rect x="30" y="4" width="28" height="28" fill="#8e2f24" transform="rotate(45 44 18)"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#211b16">BH</text>
+  <text x="32" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="6" letter-spacing="2" fill="#7b6a59">1866–1945</text>
+</svg>
