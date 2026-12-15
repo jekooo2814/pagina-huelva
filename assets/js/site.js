@@ -21,65 +21,45 @@
       .trim();
   }
 
-  /* ------------------------------------------------------------------------
-     Mobile menu
-     ------------------------------------------------------------------------ */
+  // Menú lateral. En móvil se cierra al elegir una sección.
+  var menuButton = document.querySelector(".menu-toggle");
+  var smallScreen = window.matchMedia("(max-width: 820px)");
 
-  var menuToggle = document.querySelector(".menu-toggle");
-  var mobileMenu = document.querySelector(".mobile-menu");
-  var menuClose = document.querySelector(".mobile-menu__close");
-
-  function openMenu() {
-    if (!mobileMenu) return;
-    document.body.classList.add("menu-open");
-    if (menuToggle) menuToggle.setAttribute("aria-expanded", "true");
-    if (menuClose) menuClose.focus();
+  function showMenu(open) {
+    document.body.classList.toggle("menu-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
   }
 
-  function closeMenu() {
-    document.body.classList.remove("menu-open");
-    if (menuToggle) {
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.focus();
-    }
+  function initialMenu() {
+    var visible = !smallScreen.matches;
+    try {
+      if (localStorage.getItem("huelva-menu") === "closed") visible = false;
+    } catch (error) {}
+    showMenu(visible);
   }
 
-  if (menuToggle) {
-    menuToggle.addEventListener("click", function () {
-      if (document.body.classList.contains("menu-open")) closeMenu();
-      else openMenu();
-    });
-  }
-  if (menuClose) menuClose.addEventListener("click", closeMenu);
-  var menuBackdrop = document.querySelector(".menu-backdrop");
-  if (menuBackdrop) menuBackdrop.addEventListener("click", closeMenu);
-  if (mobileMenu) {
-    mobileMenu.addEventListener("click", function (event) {
-      if (event.target.closest("a")) closeMenu();
-    });
-  }
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && document.body.classList.contains("menu-open")) {
-      closeMenu();
+  initialMenu();
+  smallScreen.addEventListener("change", initialMenu);
+  menuButton.addEventListener("click", function () {
+    var open = !document.body.classList.contains("menu-open");
+    showMenu(open);
+    if (!smallScreen.matches) {
+      try {
+        localStorage.setItem("huelva-menu", open ? "open" : "closed");
+      } catch (error) {}
     }
   });
 
-  /* ------------------------------------------------------------------------
-     Reading progress
-     ------------------------------------------------------------------------ */
-
-  var progressBar = document.querySelector(".progress-bar");
-  if (progressBar) {
-    var updateProgress = function () {
-      var top = window.scrollY || document.documentElement.scrollTop;
-      var height = document.documentElement.scrollHeight - window.innerHeight;
-      var ratio = height > 0 ? Math.min(1, Math.max(0, top / height)) : 0;
-      progressBar.style.width = (ratio * 100).toFixed(2) + "%";
-    };
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
-  }
+  document.querySelector("#sidebar").addEventListener("click", function (event) {
+    if (smallScreen.matches && event.target.closest("a")) showMenu(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && document.body.classList.contains("menu-open")
+        && !document.querySelector("dialog[open]")) {
+      showMenu(false);
+      menuButton.focus();
+    }
+  });
 
   /* ------------------------------------------------------------------------
      Gallery filter
@@ -423,18 +403,6 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
-     Top section index: keep the current chapter in view
-     ------------------------------------------------------------------------ */
-
-  function centerCurrentSection() {
-    var list = document.querySelector(".section-strip__list");
-    var current = list && list.querySelector('[aria-current="page"]');
-    if (!list || !current) return;
-    var target = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
-    list.scrollLeft = Math.max(0, target);
-  }
-
   var stored = null;
   try {
     stored = localStorage.getItem(LANG_KEY);
@@ -443,8 +411,4 @@
   }
   var hashed = location.hash === "#contents-es" ? "es" : location.hash === "#contents-en" ? "en" : null;
   applyLanguage(hashed || (stored === "es" ? "es" : "en"), false);
-  centerCurrentSection();
-  langButtons.forEach(function (button) {
-    button.addEventListener("click", centerCurrentSection);
-  });
 })();

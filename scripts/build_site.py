@@ -435,12 +435,14 @@ def lang_block(lang, inner, hidden=False):
     return f'<div data-lang-block="{lang}" lang="{lang}"{hidden_attr}>{inner}</div>'
 
 
-def page_shell(active, title_en, title_es, desc_en, desc_es, main_html, progress=False):
+def page_shell(active, title_en, title_es, desc_en, desc_es, main_html):
     return base_head(title_en, title_es, desc_en, desc_es) + f"""
-<header>
-  <a class="brand" href="index.html">Huelva</a>
-  <button class="menu-toggle" aria-controls="mobile-menu" aria-expanded="false">{bi("Menu","Menú")}</button>
-  <nav class="header-nav mobile-menu" id="mobile-menu">
+<button class="menu-toggle" aria-controls="sidebar" aria-expanded="false">
+  <span class="open-label">{bi("Menu", "Menú")}</span>
+  <span class="close-label">{bi("Close menu", "Cerrar menú")}</span>
+</button>
+<header id="sidebar">
+  <nav class="header-nav">
     <a href="index.html">{bk("home")}</a>
     <a href="index.html#contents-en" data-home-contents>{bk("contents")}</a>
     <a href="final.html">{bi("Final edition", "Edición final")}</a>
@@ -464,7 +466,7 @@ def page_shell(active, title_en, title_es, desc_en, desc_es, main_html, progress
 </main>
 <footer>
   © Michael Mason · <a href="index.html#contents-en" data-home-contents>{bk("contents")}</a>
-  <a href="#top">{bk("top")}</a>
+
 </footer>
 </body>
 </html>
@@ -914,7 +916,7 @@ def chapter_page(content, albums, index):
     title_es = f"{page['es']} — {LANGS['es']['book_short']} (1866–1945)"
     desc_en = truncate(content["en"]["sections"][index]["paragraphs"][0], 160)
     desc_es = truncate(content["es"]["sections"][index]["paragraphs"][0], 160)
-    return page_shell(page["slug"], title_en, title_es, desc_en, desc_es, main, progress=True)
+    return page_shell(page["slug"], title_en, title_es, desc_en, desc_es, main)
 
 
 CHAPTERS = {page["slug"] + ".html" for page in PAGE_DEFS}
