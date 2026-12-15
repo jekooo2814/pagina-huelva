@@ -310,7 +310,7 @@
 
     var isHome = Boolean(document.getElementById("contents-en"));
     Array.prototype.forEach.call(document.querySelectorAll("[data-home-contents]"), function (link) {
-      link.setAttribute("href", (isHome ? "" : "index.html") + "#contents-" + currentLang);
+      link.setAttribute("href", (isHome ? "" : "../index.html") + "#contents-" + currentLang);
     });
 
     if (persist) {
@@ -340,7 +340,7 @@
   var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   Array.prototype.forEach.call(document.querySelectorAll(".header-nav a, .toc-appendix a"), function (link) {
     var target = (link.getAttribute("href") || "").split("#")[0].toLowerCase();
-    if (target && target === here && !link.hasAttribute("data-home-contents")) link.setAttribute("aria-current", "page");
+    if (target && target.split("/").pop() === here && !link.hasAttribute("data-home-contents")) link.setAttribute("aria-current", "page");
   });
 
   /* ------------------------------------------------------------------------

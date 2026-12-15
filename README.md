@@ -28,12 +28,9 @@ También puedes abrir index.html directamente en el navegador.
 
 ```
 index.html                 Portada (inglés por defecto, selector EN / ES)
-introduction.html          Capítulos 01–13
-...                        (misma página para los dos idiomas)
-illustrations.html         Galería con filtro por álbum y visor
-bibliography.html          Bibliografía
-glossary.html              Glosario con buscador y filtro alfabético
-credits.html               Créditos y PDF para descarga
+capitulos/                 Los 13 capítulos en inglés y español
+consulta/                  Galería, bibliografía, glosario, créditos, edición final y proyecto
+404.html                   Redirección de enlaces antiguos en GitHub Pages
 abrir-sitio.bat            Inicia el servidor local en Windows y abre el navegador
 
 assets/
@@ -48,13 +45,15 @@ source/
   pdf/                     PDF originales, tal como se recibieron
   text/                    Volcados de texto limpios, solo para consulta
 
-build/                     JSON generados y metadatos (no se publica)
+build/                     JSON generados y metadatos
 scripts/                   Extracción, descarga y generación del sitio
 ```
 
 ## Publicación
 
-Para publicar el sitio basta con subir los archivos `.html` de la raíz y la carpeta `assets/`. Las carpetas `build/`, `scripts/` y `source/` son de trabajo y no forman parte del sitio publicado.
+GitHub Pages sirve la raíz de la rama main. Para copiar la web a otro servidor se necesitan index.html y las carpetas capitulos, consulta y assets. La página 404.html recupera los enlaces antiguos de GitHub Pages con JavaScript.
+
+Para cambiar el diseño edita assets/css/site.css. Los HTML se regeneran con scripts/build_site.py a partir de los datos de build. Para conservar cambios en los textos, edita los JSON correspondientes antes de regenerar.
 
 ## Reconstrucción
 
@@ -66,7 +65,7 @@ python scripts/extract_structured.py   # PDF -> build/content_es.json / content_
 python scripts/fetch_albums.py         # Álbumes públicos de Flickr -> build/albums_full.json
 python scripts/download_photos.py      # Descarga y optimiza las fotografías
 python scripts/dedupe_photos.py        # Retira fotografías duplicadas (color / blanco y negro)
-python scripts/build_site.py           # Genera las páginas en la raíz
+python scripts/build_site.py           # Genera la portada y las páginas en sus carpetas
 python scripts/check_links.py          # Comprueba enlaces y recursos locales
 ```
 

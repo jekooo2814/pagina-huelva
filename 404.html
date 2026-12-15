@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Huelva</title>
+  <script>
+    const routes = {
+    "after-wwi.html": "capitulos/after-wwi.html",
+    "bibliography.html": "consulta/bibliography.html",
+    "civil-war.html": "capitulos/civil-war.html",
+    "claim-to-fame.html": "capitulos/claim-to-fame.html",
+    "conclusion.html": "capitulos/conclusion.html",
+    "credits.html": "consulta/credits.html",
+    "endpiece.html": "capitulos/endpiece.html",
+    "espionage.html": "capitulos/espionage.html",
+    "final.html": "consulta/final.html",
+    "foreign-communities.html": "capitulos/foreign-communities.html",
+    "glossary.html": "consulta/glossary.html",
+    "illustrations.html": "consulta/illustrations.html",
+    "introduction.html": "capitulos/introduction.html",
+    "project.html": "consulta/project.html",
+    "relations.html": "capitulos/relations.html",
+    "rio-tinto.html": "capitulos/rio-tinto.html",
+    "tharsis-la-zarza.html": "capitulos/tharsis-la-zarza.html",
+    "valverde.html": "capitulos/valverde.html",
+    "wwii.html": "capitulos/wwii.html"
+};
+    const name = location.pathname.split("/").pop();
+    if (location.pathname === "/pagina-huelva/" + name && Object.hasOwn(routes, name)) {
+      location.replace(routes[name] + location.search + location.hash);
+    }
+  </script>
+</head>
+<body>
+  <p><a href="/pagina-huelva/">Volver al inicio / Home</a></p>
+</body>
+</html>

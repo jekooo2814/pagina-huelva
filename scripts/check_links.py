@@ -2,12 +2,13 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-HTML_TARGETS = sorted(ROOT.glob("*.html"))
+HTML_TARGETS = sorted(path for folder in (ROOT, ROOT / "capitulos", ROOT / "consulta")
+                      for path in folder.glob("*.html"))
 CSS_TARGETS = sorted((ROOT / "assets" / "css").glob("*.css"))
 errors = []
 checked = 0
 
-URL_RE = re.compile(r'(?:href|src)="([^"]+)"')
+URL_RE = re.compile(r'(?:href|src|data-full)="([^"]+)"')
 CSS_URL_RE = re.compile(r"url\((['\"]?)([^)'\"]+)\1\)")
 
 
@@ -19,6 +20,7 @@ def check(target: str, base: Path, source: Path) -> None:
     ):
         return
     clean = target.split("#", 1)[0].split("?", 1)[0]
+    clean = clean.removeprefix("/pagina-huelva/")
     if not clean:
         return
     path = (base / clean).resolve()

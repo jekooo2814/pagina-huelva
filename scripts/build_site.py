@@ -1,3 +1,4 @@
+import posixpath
 import html
 import json
 import re
@@ -916,12 +917,61 @@ def chapter_page(content, albums, index):
     return page_shell(page["slug"], title_en, title_es, desc_en, desc_es, main, progress=True)
 
 
-def write_page(path, text):
+CHAPTERS = {page["slug"] + ".html" for page in PAGE_DEFS}
+EXTRAS = {"final.html", "project.html", "illustrations.html",
+          "bibliography.html", "glossary.html", "credits.html"}
+
+
+def destination(name):
+    if name in CHAPTERS:
+        return "capitulos/" + name
+    if name in EXTRAS:
+        return "consulta/" + name
+    return name
+
+
+def write_page(name, text):
+    path = ROOT / destination(name)
     path.parent.mkdir(parents=True, exist_ok=True)
+    folder = path.parent.relative_to(ROOT).as_posix()
+
+    def relative_link(match):
+        attr, url = match.groups()
+        target, separator, fragment = url.partition("#")
+        if not target or ":" in target or target.startswith("/"):
+            return match.group()
+        route = posixpath.relpath(destination(target), folder)
+        return f'{attr}="{route}{separator}{fragment}"'
+
+    text = re.sub(r'(href|src|data-full|content)="((?:assets/[^"]+|[^"]+\.html(?:#[^"]*)?))"', relative_link, text)
     path.write_text(text, encoding="utf-8")
 
 
+def legacy_redirects():
+    routes = {name: destination(name) for name in sorted(CHAPTERS | EXTRAS)}
+    page = """<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Huelva</title>
+  <script>
+    const routes = ROUTES;
+    const name = location.pathname.split("/").pop();
+    if (location.pathname === "/pagina-huelva/" + name && Object.hasOwn(routes, name)) {
+      location.replace(routes[name] + location.search + location.hash);
+    }
+  </script>
+</head>
+<body>
+  <p><a href="/pagina-huelva/">Volver al inicio / Home</a></p>
+</body>
+</html>
+"""
+    (ROOT / "404.html").write_text(page.replace("ROUTES", json.dumps(routes, indent=4)), encoding="utf8")
+
+
 def main():
+    legacy_redirects()
     copy_docs()
     albums = load_photos()
     ensure_hero(albums)
@@ -931,19 +981,19 @@ def main():
         if len(content[lang]["sections"]) != len(PAGE_DEFS):
             raise RuntimeError(f"{lang}: expected {len(PAGE_DEFS)} sections")
 
-    write_page(ROOT / "final.html", final_page())
+    write_page("final.html", final_page())
     project = "<h1>Los ingleses en Huelva</h1>" + final_text("project")
-    write_page(ROOT / "project.html", page_shell("project", "Project", "Proyecto", "", "", project))
+    write_page("project.html", page_shell("project", "Project", "Proyecto", "", "", project))
 
-    write_page(ROOT / "index.html", home_page(content, albums))
+    write_page("index.html", home_page(content, albums))
     for index, page in enumerate(PAGE_DEFS):
-        write_page(ROOT / f"{page['slug']}.html", chapter_page(content, albums, index))
-    write_page(ROOT / "illustrations.html", illustrations_page(content, albums))
-    write_page(ROOT / "bibliography.html", bibliography_page(content))
-    write_page(ROOT / "glossary.html", glossary_page(content))
-    write_page(ROOT / "credits.html", credits_page(content))
+        write_page(f"{page['slug']}.html", chapter_page(content, albums, index))
+    write_page("illustrations.html", illustrations_page(content, albums))
+    write_page("bibliography.html", bibliography_page(content))
+    write_page("glossary.html", glossary_page(content))
+    write_page("credits.html", credits_page(content))
 
-    print("Built single-page bilingual site (English default):")
+    print("Built bilingual site (English default):")
     print("  index.html + 13 chapters + final edition + project + illustrations, bibliography, glossary, credits")
     print("  photos:", sum(len(a.get("photos", [])) for a in albums))
 
