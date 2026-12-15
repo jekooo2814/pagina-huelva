@@ -1,210 +1,128 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The British in Huelva Province — Michael Mason</title>
-<style>
-  :root {
-    --nav-w: 280px;
-    --btn-bg: #4CAF50;
-    --btn-fg: #fff;
-  }
-
-  body { margin: 0; }
-
-  /* Controles invisibles pero accesibles: son la base del menú y del idioma */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .bg {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .page-title {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 5;
-    margin: 0;
-    width: min(90vw, 1100px);
-    text-align: center;
-    color: #fff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(1.5rem, 4.5vw, 3.5rem);
-    letter-spacing: 0.06em;
-    line-height: 1.2;
-    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
-    pointer-events: none;
-  }
-
-  .hamburger {
-    position: fixed;
-    top: 12px;
-    left: 12px;
-    z-index: 20;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--btn-bg);
-    color: var(--btn-fg);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 22px;
-    cursor: pointer;
-  }
-
-  #nav-toggle:focus-visible ~ .hamburger {
-    outline: 2px solid #1a1a1a;
-    outline-offset: 2px;
-  }
-
-  .lang-switch {
-    position: fixed;
-    top: 12px;
-    right: 12px;
-    z-index: 20;
-    width: 44px;
-    height: 44px;
-  }
-
-  .lang-label {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--btn-bg);
-    color: var(--btn-fg);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 1rem;
-    cursor: pointer;
-  }
-
-  .lang-label--en { display: none; }
-
-  ul.sidenav {
-    list-style-type: none;
-    margin: 0;
-    padding: 64px 0 16px;
-    width: var(--nav-w);
-    background-color: #f1f1f1;
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100%;
-    overflow: auto;
-    z-index: 10;
-    transition: transform 0.25s ease;
-  }
-
-  ul.sidenav li a {
-    display: block;
-    color: #000;
-    padding: 8px 16px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.8rem;
-    line-height: 1.3;
-    letter-spacing: 0.03em;
-    text-decoration: none;
-  }
-
-  ul.sidenav li a:hover {
-    background-color: #ddd;
-  }
-
-  /* Escritorio: el sidebar se ve; al marcar la casilla se oculta */
-  #nav-toggle:checked ~ .sidenav {
-    transform: translateX(-100%);
-  }
-
-  /* Idioma: por defecto inglés; al marcar #lang-es se muestra el español */
-  [data-lang-text="es"] { display: none; }
-
-  #lang-es:checked ~ .page-title [data-lang-text="en"],
-  #lang-es:checked ~ .sidenav [data-lang-text="en"] {
-    display: none;
-  }
-
-  #lang-es:checked ~ .page-title [data-lang-text="es"],
-  #lang-es:checked ~ .sidenav [data-lang-text="es"] {
-    display: inline;
-  }
-
-  /* El botón de idioma cambia su propio texto según el idioma activo */
-  #lang-es:checked ~ .lang-switch .lang-label--es { display: none; }
-  #lang-es:checked ~ .lang-switch .lang-label--en { display: flex; }
-
-  /* Móvil: el sidebar arranca oculto; al marcar la casilla se muestra */
-  @media screen and (max-width: 900px) {
-    ul.sidenav {
-      width: min(var(--nav-w), 85vw);
-      transform: translateX(-100%);
-    }
-
-    #nav-toggle:checked ~ .sidenav {
-      transform: none;
-    }
-  }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The British in Huelva Province, Spain (1866–1945) — Michael Mason</title>
+<meta name="description" content="I am a keen photographer, especially of industrial archaeology. I started this project out of personal interest after visiting the Río Tinto Mining Museum in…">
+<meta name="author" content="Michael Mason">
+<meta name="theme-color" content="#f4eee3">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The British in Huelva Province, Spain (1866–1945) — Michael Mason">
+<meta property="og:description" content="I am a keen photographer, especially of industrial archaeology. I started this project out of personal interest after visiting the Río Tinto Mining Museum in…">
+<meta property="og:image" content="assets/img/og-cover.jpg">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){try{var t=localStorage.getItem("huelva-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+<script defer src="assets/js/site.js"></script>
 </head>
-<body>
-
-<input type="checkbox" id="nav-toggle" class="sr-only">
-<input type="radio" name="lang" id="lang-en" class="sr-only" checked>
-<input type="radio" name="lang" id="lang-es" class="sr-only">
-
-<img class="bg" src="assets/img/cover-muelle.jpg" alt="The Río Tinto Company pier, Huelva">
-
-<label class="hamburger" for="nav-toggle">
-  <span aria-hidden="true">☰</span>
-  <span class="sr-only">Menu</span>
-</label>
-
-<div class="lang-switch">
-  <label class="lang-label lang-label--es" for="lang-es" lang="es">ES</label>
-  <label class="lang-label lang-label--en" for="lang-en" lang="en">EN</label>
-</div>
-
-<h1 class="page-title">
-  <span data-lang-text="en" lang="en">THE BRITISH IN HUELVA PROVINCE</span>
-  <span data-lang-text="es" lang="es">LOS BRITÁNICOS EN LA PROVINCIA DE HUELVA</span>
-</h1>
-
-<ul class="sidenav" id="sidenav">
-  <li><a href="introduction.html"><span data-lang-text="en" lang="en">INTRODUCTION</span><span data-lang-text="es" lang="es">INTRODUCCIÓN</span></a></li>
-  <li><a href="tharsis-la-zarza.html"><span data-lang-text="en" lang="en">THE THARSIS AND LA ZARZA MINES</span><span data-lang-text="es" lang="es">LAS MINAS DE THARSIS Y LA ZARZA</span></a></li>
-  <li><a href="valverde.html"><span data-lang-text="en" lang="en">VALVERDE DEL CAMINO</span><span data-lang-text="es" lang="es">VALVERDE DEL CAMINO</span></a></li>
-  <li><a href="rio-tinto.html"><span data-lang-text="en" lang="en">THE RÍO TINTO MINING COMPANY</span><span data-lang-text="es" lang="es">LA COMPAÑÍA MINERA RÍO TINTO</span></a></li>
-  <li><a href="relations.html"><span data-lang-text="en" lang="en">THE RÍO TINTO COMPANY’S RELATIONS WITH THE PEOPLE</span><span data-lang-text="es" lang="es">LAS RELACIONES DE LA COMPAÑÍA RÍO TINTO CON LA GENTE</span></a></li>
-  <li><a href="after-wwi.html"><span data-lang-text="en" lang="en">THE RÍO TINTO COMPANY AFTER THE FIRST WORLD WAR</span><span data-lang-text="es" lang="es">LA COMPAÑÍA RÍO TINTO DESPUÉS DE LA PRIMERA GUERRA MUNDIAL</span></a></li>
-  <li><a href="civil-war.html"><span data-lang-text="en" lang="en">THE MINING COMPANIES AND THE SPANISH CIVIL WAR</span><span data-lang-text="es" lang="es">LAS COMPAÑÍAS MINERAS Y LA GUERRA CIVIL ESPAÑOLA</span></a></li>
-  <li><a href="foreign-communities.html"><span data-lang-text="en" lang="en">THE FOREIGN COMMUNITIES IN HUELVA PROVINCE</span><span data-lang-text="es" lang="es">LAS COMUNIDADES EXTRANJERAS EN LA PROVINCIA DE HUELVA</span></a></li>
-  <li><a href="wwii.html"><span data-lang-text="en" lang="en">THE SECOND WORLD WAR</span><span data-lang-text="es" lang="es">LA SEGUNDA GUERRA MUNDIAL</span></a></li>
-  <li><a href="espionage.html"><span data-lang-text="en" lang="en">ESPIONAGE IN HUELVA DURING WORLD WAR TWO</span><span data-lang-text="es" lang="es">EL ESPIONAJE EN HUELVA DURANTE LA SEGUNDA GUERRA MUNDIAL</span></a></li>
-  <li><a href="claim-to-fame.html"><span data-lang-text="en" lang="en">HUELVA’S CLAIM TO FAME</span><span data-lang-text="es" lang="es">EL MOTIVO POR EL QUE HUELVA SE HACE FAMOSA</span></a></li>
-  <li><a href="endpiece.html"><span data-lang-text="en" lang="en">ENDPIECE</span><span data-lang-text="es" lang="es">PIEZA FINAL</span></a></li>
-  <li><a href="conclusion.html"><span data-lang-text="en" lang="en">CONCLUSION: ISABEL NAYLOR MORENO</span><span data-lang-text="es" lang="es">CONCLUSIÓN: ISABEL NAYLOR MORENO</span></a></li>
-
-  <li><a href="illustrations.html"><span data-lang-text="en" lang="en">ILLUSTRATIONS: HUELVA AND THE MINES TODAY</span><span data-lang-text="es" lang="es">ILUSTRACIONES: HUELVA Y LAS MINAS HOY</span></a></li>
-  <li><a href="bibliography.html"><span data-lang-text="en" lang="en">BIBLIOGRAPHY: SOURCES</span><span data-lang-text="es" lang="es">BIBLIOGRAFÍA: FUENTES</span></a></li>
-  <li><a href="glossary.html"><span data-lang-text="en" lang="en">GLOSSARY</span><span data-lang-text="es" lang="es">GLOSARIO</span></a></li>
-</ul>
-
+<body class="page-home" id="top" data-title-en="The British in Huelva Province, Spain (1866–1945) — Michael Mason" data-title-es="Los británicos en la provincia de Huelva, España (1866–1945) — Michael Mason" data-description-en="I am a keen photographer, especially of industrial archaeology. I started this project out of personal interest after visiting the Río Tinto Mining Museum in…" data-description-es="Soy un apasionado de la fotografía, especialmente de arqueología industrial. Inicié este proyecto por interés personal tras visitar el Museo Minero de Río…">
+<header>
+  <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><g stroke="#fbf3e6" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M5 15h22"/><path d="M8 15v8M13 15v8M19 15v8M24 15v8"/><path d="M9 15l2.5-5h2M20 15l2.5-5h-2"/></g><path d="M4 26.5c3 1.4 5 1.4 8 0s5-1.4 8 0 5 1.4 8 0" stroke="#fbf3e6" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".75"/></svg> Huelva</a>
+  <button class="menu-toggle" aria-controls="mobile-menu" aria-expanded="false">☰ <span data-lang-text="en" lang="en">Menu</span><span data-lang-text="es" lang="es" hidden>Menú</span></button>
+  <nav class="header-nav mobile-menu" id="mobile-menu">
+    <a href="index.html"><span data-lang-text="en" lang="en">Cover</span><span data-lang-text="es" lang="es" hidden>Portada</span></a>
+    <a href="index.html#contents-en" data-home-contents><span data-lang-text="en" lang="en">Contents</span><span data-lang-text="es" lang="es" hidden>Índice</span></a>
+    <a href="final.html"><span data-lang-text="en" lang="en">Final edition</span><span data-lang-text="es" lang="es" hidden>Edición final</span></a>
+    <hr>
+    <a href="illustrations.html"><span data-lang-text="en" lang="en">Photographs</span><span data-lang-text="es" lang="es" hidden>Fotografías</span></a>
+    <a href="bibliography.html"><span data-lang-text="en" lang="en">Bibliography</span><span data-lang-text="es" lang="es" hidden>Bibliografía</span></a>
+    <a href="glossary.html"><span data-lang-text="en" lang="en">Glossary</span><span data-lang-text="es" lang="es" hidden>Glosario</span></a>
+    <hr>
+    <a href="project.html"><span data-lang-text="en" lang="en">Project</span><span data-lang-text="es" lang="es" hidden>Proyecto</span></a>
+    <a href="credits.html"><span data-lang-text="en" lang="en">Credits and PDFs</span><span data-lang-text="es" lang="es" hidden>Créditos y PDF</span></a>
+  </nav>
+  <div class="header-actions">
+    <span class="lang-switch">
+      <button data-set-lang="en">EN</button>
+      <button data-set-lang="es">ES</button>
+    </span>
+  </div>
+</header>
+<main id="main">
+<div data-lang-block="en" lang="en"><section class="cover">
+  <p class="byline">Michael Mason · 1866–1945</p>
+  <h1>The British in <em>Huelva Province</em></h1>
+  <p>Mines, communities, war and espionage in southern Spain</p>
+  <figure>
+    <img src="assets/img/cover-muelle.jpg" alt="The long iron pier of the Río Tinto Company reaching out over the estuary at Huelva">
+    <figcaption>The Río Tinto Company pier, Huelva</figcaption>
+  </figure>
+</section>
+<section id="contents-en">
+  <h2>Contents</h2>
+  <ol class="chapters"><li><a href="introduction.html">Introduction</a></li>
+<li><a href="tharsis-la-zarza.html">The Tharsis and La Zarza Mines</a></li>
+<li><a href="valverde.html">Valverde del Camino</a></li>
+<li><a href="rio-tinto.html">The Río Tinto Mining Company</a></li>
+<li><a href="relations.html">The Río Tinto Company’s Relations with the People</a></li>
+<li><a href="after-wwi.html">The Río Tinto Company after the First World War</a></li>
+<li><a href="civil-war.html">The Mining Companies and the Spanish Civil War</a></li>
+<li><a href="foreign-communities.html">The Foreign Communities in Huelva Province</a></li>
+<li><a href="wwii.html">The Second World War</a></li>
+<li><a href="espionage.html">Espionage in Huelva during World War Two</a></li>
+<li><a href="claim-to-fame.html">Huelva’s Claim to Fame</a></li>
+<li><a href="endpiece.html">Endpiece</a></li>
+<li><a href="conclusion.html">Conclusion: Isabel Naylor Méndez</a></li></ol>
+</section>
+<section>
+  <h2>Preface</h2>
+  <p>I am a keen photographer, especially of industrial archaeology. I started this project out of personal interest after visiting the Río Tinto Mining Museum in the town of Minas de Riotinto in Huelva Province, while residing in Seville. I had heard of Operation Mincemeat, “The Man Who Never Was”, and was intrigued by how this involved the British community in Huelva Province at the time, many of whom worked one way and another for the mining companies. Unfortunately I could not make it any longer without repeating books which have already been written on the subjects, none of which dealt with the interconnection between the two themes of the history of the mines and the events of the Second World War. For this reason I could not see a way to publish without including a raft of photographs within the bulk of the text showing the mines as they are today, a seemingly impossible task so I have included a link to them at the end.</p>
+  <p><em>Michael Mason</em></p>
+</section>
+<section>
+  <h2>A history in four dates</h2>
+  <ul class="timeline"><li><time>1866</time> The British arrive at Tharsis</li><li><time>1873</time> The Río Tinto Company takes over the mines</li><li><time>1936</time> The Spanish Civil War begins</li><li><time>1945</time> The Second World War ends</li></ul>
+</section>
+<section>
+  <h2>About this edition</h2>
+  <p>This edition reproduces the Spanish and English versions of Michael Mason’s project in full. The text, spelling and punctuation have been preserved; only the presentation has been adapted for reading on screen.</p>
+</section></div><div data-lang-block="es" lang="es" hidden><section class="cover">
+  <p class="byline">Michael Mason · 1866–1945</p>
+  <h1>Los británicos en <em>la provincia de Huelva</em></h1>
+  <p>Minas, comunidades, guerra y espionaje en el sur de España</p>
+  <figure>
+    <img src="assets/img/cover-muelle.jpg" alt="El largo muelle de hierro de la Compañía Río Tinto adentrándose en la ría de Huelva">
+    <figcaption>El muelle de la Compañía Río Tinto, Huelva</figcaption>
+  </figure>
+</section>
+<section id="contents-es">
+  <h2>Índice</h2>
+  <ol class="chapters"><li><a href="introduction.html">Introducción</a></li>
+<li><a href="tharsis-la-zarza.html">Las minas de Tharsis y La Zarza</a></li>
+<li><a href="valverde.html">Valverde del Camino</a></li>
+<li><a href="rio-tinto.html">La Compañía Minera Río Tinto</a></li>
+<li><a href="relations.html">Las relaciones de la Compañía Río Tinto con la gente</a></li>
+<li><a href="after-wwi.html">La Compañía Río Tinto después de la Primera Guerra Mundial</a></li>
+<li><a href="civil-war.html">Las compañías mineras y la Guerra Civil española</a></li>
+<li><a href="foreign-communities.html">Las comunidades extranjeras en la provincia de Huelva</a></li>
+<li><a href="wwii.html">La Segunda Guerra Mundial</a></li>
+<li><a href="espionage.html">El espionaje en Huelva durante la Segunda Guerra Mundial</a></li>
+<li><a href="claim-to-fame.html">El motivo por el que Huelva se hace famosa</a></li>
+<li><a href="endpiece.html">Pieza final</a></li>
+<li><a href="conclusion.html">Conclusión: Isabel Naylor Méndez</a></li></ol>
+</section>
+<section>
+  <h2>Prefacio</h2>
+  <p>Soy un apasionado de la fotografía, especialmente de arqueología industrial. Inicié este proyecto por interés personal tras visitar el Museo Minero de Río Tinto en Minas de Riotinto, provincia de Huelva, al principio de mi estancia en Sevilla. Había oído hablar de la Operación Mincemeat, «El hombre que nunca existió», y me intrigó cómo involucró a la comunidad británica de Huelva en aquella época, muchos de cuyos miembros trabajaban de una u otra forma para las compañías mineras. Desafortunadamente, no podía extenderme más sin repetir libros ya escritos sobre el tema, ninguno de los cuales abordaba la interconexión entre la historia de las minas y los acontecimientos de la Segunda Guerra Mundial. Por este motivo, no encontré manera de publicar sin incluir numerosas fotografías que mostraran las minas tal como son hoy en día, una tarea aparentemente imposible, así que he incluido un enlace con ellas al final.</p>
+  <p><em>Michael Mason</em></p>
+</section>
+<section>
+  <h2>Una historia en cuatro fechas</h2>
+  <ul class="timeline"><li><time>1866</time> Los británicos llegan a Tharsis</li><li><time>1873</time> La Compañía Río Tinto adquiere las minas</li><li><time>1936</time> Comienza la Guerra Civil española</li><li><time>1945</time> Termina la Segunda Guerra Mundial</li></ul>
+</section>
+<section>
+  <h2>Sobre esta edición</h2>
+  <p>Esta edición reproduce íntegramente las versiones española e inglesa del proyecto de Michael Mason. Se han conservado el texto, la ortografía y la puntuación; solo se ha adaptado la presentación para la lectura en pantalla.</p>
+</section></div>
+</main>
+<footer>
+  © Michael Mason · <a href="index.html#contents-en" data-home-contents><span data-lang-text="en" lang="en">Contents</span><span data-lang-text="es" lang="es" hidden>Índice</span></a>
+  <a href="#top">↑ <span data-lang-text="en" lang="en">Back to top</span><span data-lang-text="es" lang="es" hidden>Volver arriba</span></a>
+</footer>
 </body>
 </html>

@@ -339,7 +339,7 @@
   var here = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   Array.prototype.forEach.call(document.querySelectorAll(".header-nav a, .toc-appendix a"), function (link) {
     var target = (link.getAttribute("href") || "").split("#")[0].toLowerCase();
-    if (target && target === here) link.setAttribute("aria-current", "page");
+    if (target && target === here && !link.hasAttribute("data-home-contents")) link.setAttribute("aria-current", "page");
   });
 
   /* ------------------------------------------------------------------------
@@ -373,6 +373,7 @@
   }
 
   function renderTheme() {
+    if (!rootEl.hasAttribute("data-theme")) rootEl.setAttribute("data-theme", isDark() ? "dark" : "light");
     if (themeButton) themeButton.setAttribute("aria-pressed", isDark() ? "true" : "false");
   }
 

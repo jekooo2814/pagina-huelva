@@ -145,7 +145,7 @@ STRINGS = {
         "rights": "Rights",
         "rights_text": "The text and photographs belong to their respective authors. This digital edition does not alter the original content and links each image back to its Flickr page.",
         "technical": "Technical note",
-        "technical_text": "Static HTML, CSS and JavaScript site, with no cookies or analytics. Set in Fraunces, Source Serif 4 and Inter, self-hosted under the SIL Open Font License.",
+        "technical_text": "Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Inter and Fraunces.",
         "download_en": "Original English text (PDF)",
         "download_es": "Original Spanish text (PDF)",
         "download_ill": "Illustrations sheet (PDF)",
@@ -223,7 +223,7 @@ STRINGS = {
         "rights": "Derechos",
         "rights_text": "El texto y las fotografías pertenecen a sus autores. Esta edición digital no altera el contenido original y remite a la colección de Flickr para cada imagen.",
         "technical": "Nota técnica",
-        "technical_text": "Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Compuesto en Fraunces, Source Serif 4 e Inter, alojadas localmente bajo la licencia SIL Open Font License.",
+        "technical_text": "Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Inter y Fraunces.",
         "download_en": "Texto original en inglés (PDF)",
         "download_es": "Texto original en español (PDF)",
         "download_ill": "Hoja de ilustraciones (PDF)",
@@ -424,8 +424,6 @@ def base_head(title_en, title_es, desc_en, desc_es):
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>(function(){{try{{var t=localStorage.getItem("huelva-theme");if(t==="light"||t==="dark"){{document.documentElement.setAttribute("data-theme",t);}}}}catch(e){{}}}})();</script>
@@ -439,151 +437,74 @@ def lang_block(lang, inner, hidden=False):
     return f'<div data-lang-block="{lang}" lang="{lang}"{hidden_attr}>{inner}</div>'
 
 
-def site_header(active):
-    return f"""<header class="site-header">
-  <div class="header-inner">
-    <div class="header-start">
-      <button class="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" data-aria-en="Sections" data-aria-es="Secciones" aria-label="Sections">
-        <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="menu-toggle-text" aria-hidden="true">{bk('sections')}</span>
-      </button>
-      <a class="brand" href="index.html">
-        {BRAND_MARK}
-        <span class="brand-text">
-          <span class="brand-title">
-            <span class="brand-title-long">{bi(esc(LANGS['en']['book_short']), esc(LANGS['es']['book_short']))}</span>
-            <span class="brand-title-short">{bi(esc(LANGS['en']['book_short_mobile']), esc(LANGS['es']['book_short_mobile']))}</span>
-          </span>
-          <span class="brand-sub">1866–1945 · Michael Mason</span>
-        </span>
-      </a>
-    </div>
-    <nav class="header-nav" aria-label="{t('en', 'toc')} / {t('es', 'toc')}">
-      <a class="header-link" href="index.html#contents-en" data-home-contents>{bk('contents')}</a>
-      <a class="header-link" href="illustrations.html">{bk('illustrations')}</a>
-      <a class="header-link" href="bibliography.html">{bk('bibliography')}</a>
-      <a class="header-link" href="glossary.html">{bk('glossary')}</a>
-    </nav>
-    <div class="header-actions">
-      <div class="lang-switch" role="group" aria-label="Language / Idioma">
-        <button class="lang-btn is-active" type="button" data-set-lang="en" aria-pressed="true">EN</button>
-        <button class="lang-btn" type="button" data-set-lang="es" aria-pressed="false">ES</button>
-      </div>
-    </div>
-  </div>
-</header>"""
-
-
-def site_footer():
-    chapters = "".join(
-        f'<li><a href="{page["slug"]}.html"><span class="n">{page["num"]}</span>'
-        f'<span>{bi(esc(page["short_en"]), esc(page["short_es"]))}</span></a></li>'
-        for page in PAGE_DEFS
-    )
-    return f"""<footer class="site-footer">
-  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      {BRAND_MARK}
-      <p class="footer-title">{bi(esc(LANGS['en']['book_title']), esc(LANGS['es']['book_title']))}</p>
-      <p class="footer-tag">{bk('cover_subtitle')}</p>
-      <p class="footer-by">Michael Mason · 1866–1945</p>
-    </div>
-    <nav class="footer-col footer-col--chapters" aria-label="{t('en', 'contents')} / {t('es', 'contents')}">
-      <h2>{bk('contents')}</h2>
-      <ol>{chapters}</ol>
-    </nav>
-    <nav class="footer-col" aria-label="{t('en', 'appendices')} / {t('es', 'appendices')}">
-      <h2>{bk('appendices')}</h2>
-      <ul>
-        <li><a href="illustrations.html">{bk('illustrations')}</a></li>
-        <li><a href="bibliography.html">{bk('bibliography')}</a></li>
-        <li><a href="glossary.html">{bk('glossary')}</a></li>
-        <li><a href="credits.html">{bk('credits')}</a></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="footer-bar">
-    <div class="footer-bar__inner">
-      <p>© Michael Mason</p>
-      <a class="to-top" href="#top"><span aria-hidden="true">↑</span> {bk('top')}</a>
-    </div>
-  </div>
-</footer>"""
-
-
-def toc_nav(lang, active):
-    items = []
-    for page in PAGE_DEFS:
-        current = ' aria-current="page"' if active == page["slug"] else ""
-        items.append(
-            f'<li><a href="{page["slug"]}.html"{current}>'
-            f'<span class="num">{page["num"]}</span><span>{esc(page[lang])}</span></a></li>'
-        )
-    appendix = []
-    for page in APPENDIX_DEFS:
-        current = ' aria-current="page"' if active == page["slug"] else ""
-        appendix.append(
-            f'<li><a href="{page["slug"]}.html"{current}><span>{esc(page[lang])}</span></a></li>'
-        )
-    return f"""<nav class="toc-nav" aria-label="{t(lang, 'toc')}">
-  <p class="toc-nav__label">{t(lang, 'contents')}</p>
-  <ol>{''.join(items)}</ol>
-  <p class="toc-nav__label" style="margin-top:24px">{t(lang, 'appendices')}</p>
-  <ol class="appendix">{''.join(appendix)}</ol>
-</nav>"""
-
-
-def mobile_menu(active):
-    return f"""<div class="menu-backdrop" aria-hidden="true"></div>
-<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="{t('en', 'sections')} / {t('es', 'sections')}">
-  <div class="mobile-menu__head">
-    <a class="drawer-brand" href="index.html">{BRAND_MARK}<span>{bi(esc(LANGS['en']['book_short']), esc(LANGS['es']['book_short']))}</span></a>
-    <button class="mobile-menu__close" type="button" data-aria-en="{t('en', 'menu_close')}" data-aria-es="{t('es', 'menu_close')}" aria-label="{t('en', 'menu_close')}">×</button>
-  </div>
-  <div class="mobile-menu__body">
-    {lang_block('en', toc_nav('en', active))}
-    {lang_block('es', toc_nav('es', active), hidden=True)}
-  </div>
-  <div class="mobile-menu__foot">
-    <a href="credits.html">{bk('credits')}</a>
-  </div>
-</div>"""
-
-
 def page_shell(active, title_en, title_es, desc_en, desc_es, main_html, progress=False):
-    progress_html = '<div class="progress-track" aria-hidden="true"><div class="progress-bar"></div></div>' if progress else ""
-    return (
-        base_head(title_en, title_es, desc_en, desc_es)
-        + f'\n<a class="skip-link" href="#main">{bk("skip")}</a>\n'
-        + '<div class="site-top">\n'
-        + site_header(active)
-        + "\n"
-        + progress_html
-        + "\n</div>\n"
-        + f'<main id="main">\n{main_html}\n</main>\n'
-        + site_footer()
-        + "\n"
-        + mobile_menu(active)
-        + "\n</body>\n</html>\n"
-    )
+    return base_head(title_en, title_es, desc_en, desc_es) + f"""
+<header>
+  <a class="brand" href="index.html">{BRAND_MARK} Huelva</a>
+  <button class="menu-toggle" aria-controls="mobile-menu" aria-expanded="false">☰ {bi("Menu","Menú")}</button>
+  <nav class="header-nav mobile-menu" id="mobile-menu">
+    <a href="index.html">{bk("home")}</a>
+    <a href="index.html#contents-en" data-home-contents>{bk("contents")}</a>
+    <a href="final.html">{bi("Final edition", "Edición final")}</a>
+    <hr>
+    <a href="illustrations.html">{bi("Photographs","Fotografías")}</a>
+    <a href="bibliography.html">{bk("bibliography")}</a>
+    <a href="glossary.html">{bk("glossary")}</a>
+    <hr>
+    <a href="project.html">{bi("Project", "Proyecto")}</a>
+    <a href="credits.html">{bi("Credits and PDFs","Créditos y PDF")}</a>
+  </nav>
+  <div class="header-actions">
+    <span class="lang-switch">
+      <button data-set-lang="en">EN</button>
+      <button data-set-lang="es">ES</button>
+    </span>
+  </div>
+</header>
+<main id="main">
+{main_html}
+</main>
+<footer>
+  © Michael Mason · <a href="index.html#contents-en" data-home-contents>{bk("contents")}</a>
+  <a href="#top">↑ {bk("top")}</a>
+</footer>
+</body>
+</html>
+"""
 
 
-def pick_preview(albums, count=6):
-    picks = []
-    for album in albums:
-        for photo in album.get("photos", []):
-            try:
-                with Image.open(ROOT / photo["thumb"]) as im:
-                    landscape = im.width / im.height >= 1.3
-            except Exception:
-                continue
-            if landscape:
-                picks.append((album, photo))
-                break
-        if len(picks) >= count:
-            break
-    return picks
+def final_text(code):
+    pages = json.loads((BUILD / f"final-{code}.json").read_text(encoding="utf8"))
+    label = "Page" if code == "en" else "Página"
+    parts = [f'<a href="assets/docs/final-{code}.pdf">PDF · {len(pages)} {label.lower()}s</a>']
+    headings = {b: i for i, page in enumerate(pages, 1) if i > 2
+                for b in page if b.isupper() and b in pages[1] and code != "project"}
+    for number, blocks in enumerate(pages, 1):
+        parts.append(f'<h2 id="{code}-{number}">{label} {number}</h2>')
+        for block in blocks:
+            text = esc(block)
+            if number == 2 and block in headings:
+                text = f'<a href="#{code}-{headings[block]}">{text}</a>'
+            elif block in headings:
+                text = f"<strong>{text}</strong>"
+            if code == "project" and "https://" in block:
+                prefix, url = block.split("https://", 1)
+                url = esc("https://" + url.replace(" ", ""))
+                text = f'{esc(prefix)}<a href="{url}">{url}</a>'
+            if code == "project":
+                text = re.sub("[●■ ]*[●■][●■ ]*", "<br>", text).removeprefix("<br>")
+            if text:
+                parts.append(f"<p>{text}</p>")
+    return "\n".join(parts)
+
+
+def final_page():
+    body = ""
+    for lang, title in [("en", "Final edition"), ("es", "Edición final")]:
+        heading = LANGS[lang]["book_title"]
+        intro = f"<h1>{heading}</h1><p>Michael Mason · {title}</p>"
+        body += lang_block(lang, intro + final_text(lang), hidden=lang == "es")
+    return page_shell("final", "Final edition", "Edición final", "Michael Mason", "Michael Mason", body)
 
 
 def chapter_photo(albums, spec):
@@ -605,114 +526,39 @@ def chapter_photo(albums, spec):
 
 
 def home_version(lang, content, albums):
-    photo_count = sum(len(a.get("photos", [])) for a in albums)
-    preface = render_paragraphs(content["preface"])
-    cards = []
-    for i, page in enumerate(PAGE_DEFS):
-        section = content["sections"][i]
-        minutes = reading_minutes(section["paragraphs"])
-        _, photo = chapter_photo(albums, page["photo"])
-        if photo:
-            media = f'<span class="toc-media"><img src="{esc(photo["thumb"])}" alt="" loading="lazy" decoding="async"></span>'
-        else:
-            media = '<span class="toc-media toc-media--blank"></span>'
-        wide = " toc-item--wide" if i in (0, len(PAGE_DEFS) - 1) else ""
-        cards.append(
-            f"""<a class="toc-item{wide}" href="{page['slug']}.html">
-  {media}
-  <span class="toc-body">
-    <span class="toc-num">{page['num']}</span>
-    <span class="toc-title">{esc(page[lang])}</span>
-    <span class="toc-meta">{minutes} {t(lang, 'minutes')}<span class="toc-arrow" aria-hidden="true">→</span></span>
-  </span>
-</a>"""
-        )
-    appendix_links = "".join(
-        f'<a href="{page["slug"]}.html">{esc(page[lang])}</a>' for page in APPENDIX_DEFS
+    chapters = "\n".join(
+        f'<li><a href="{p["slug"]}.html">{esc(p[lang])}</a></li>'
+        for p in PAGE_DEFS
     )
     timeline = "".join(
-        f'<li><time datetime="{year}">{year}</time><p>{t(lang, "tl_" + year)}</p></li>'
+        f'<li><time>{year}</time> {t(lang, "tl_" + year)}</li>'
         for year in ("1866", "1873", "1936", "1945")
     )
-
-    preview = pick_preview(albums, 6)
-    if preview:
-        strip = "".join(
-            f'<a href="illustrations.html" aria-label="{esc(photo.get("title") or t(lang, "photographs"))}">'
-            f'<img src="{esc(photo["thumb"])}" alt="{esc(photo.get("title") or "")}" loading="lazy" decoding="async"></a>'
-            for _, photo in preview
-        )
-        gallery_section = f"""<section class="section section--gallery">
-  <div class="container">
-    <div class="gallery-section-head">
-      <h2 class="section-title">{t(lang, 'gallery_title')}</h2>
-      <div>
-        <p>{t(lang, 'gallery_desc')}</p>
-        <p class="gallery-section-head__link"><a class="btn btn--solid" href="illustrations.html">{t(lang, 'view_gallery')}</a></p>
-      </div>
-    </div>
-    <div class="strip">{strip}</div>
-  </div>
-</section>"""
-    else:
-        gallery_section = ""
-
     return f"""<section class="cover">
-  <img class="cover__img" src="assets/img/cover-muelle.jpg" alt="{t(lang, 'cover_alt')}" fetchpriority="high" decoding="async">
-  <div class="cover__shade" aria-hidden="true"></div>
-  <div class="container cover__content">
-    <h1 class="cover__title">{LANGS[lang]['hero_title']}</h1>
-    <p class="cover__subtitle">{t(lang, 'cover_subtitle')}</p>
-    <p class="cover__byline"><span>Michael Mason</span><span class="dot" aria-hidden="true"></span><span>{LANGS[lang]['byline']}</span></p>
-    <div class="cover__actions">
-      <a class="btn btn--solid" href="introduction.html">{t(lang, 'start')}</a>
-      <a class="btn btn--ghost" href="#contents-{lang}">{t(lang, 'contents')}</a>
-      <a class="btn btn--ghost" href="illustrations.html">{t(lang, 'photos')}</a>
-    </div>
-  </div>
-  <p class="cover__caption">{t(lang, 'cover_caption')}</p>
+  <p class="byline">Michael Mason · 1866–1945</p>
+  <h1>{LANGS[lang]['hero_title']}</h1>
+  <p>{t(lang, 'cover_subtitle')}</p>
+  <figure>
+    <img src="assets/img/cover-muelle.jpg" alt="{t(lang, 'cover_alt')}">
+    <figcaption>{t(lang, 'cover_caption')}</figcaption>
+  </figure>
 </section>
-
-<section class="timeline" aria-label="{t(lang, 'timeline')}">
-  <div class="container">
-    <ol class="timeline__list">{timeline}</ol>
-  </div>
+<section id="contents-{lang}">
+  <h2>{t(lang, 'contents')}</h2>
+  <ol class="chapters">{chapters}</ol>
 </section>
-
-<section class="section section--preface">
-  <div class="container preface-grid">
-    <aside class="preface-aside">
-      <h2 class="section-title">{t(lang, 'preface')}</h2>
-    </aside>
-    <div class="preface-text">
-      {preface}
-      <p class="signature">Michael Mason</p>
-    </div>
-  </div>
+<section>
+  <h2>{t(lang, 'preface')}</h2>
+  {render_paragraphs(content["preface"])}
+  <p><em>Michael Mason</em></p>
 </section>
-
-<section class="section section--contents" id="contents-{lang}">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title">{t(lang, 'contents')}</h2>
-      <p>{t(lang, 'contents_desc')}</p>
-    </div>
-    <div class="toc-grid">{''.join(cards)}</div>
-    <div class="toc-appendix">{appendix_links}</div>
-  </div>
+<section>
+  <h2>{t(lang, 'timeline')}</h2>
+  <ul class="timeline">{timeline}</ul>
 </section>
-
-{gallery_section}
-
-<section class="section section--about">
-  <div class="container about-edition">
-    <h2 class="section-title">{t(lang, 'edition_kicker')}</h2>
-    <div>
-      <p>{t(lang, 'edition_text')}</p>
-      <p class="about-edition__facts"><span>13 {t(lang, 'chapters')}</span><span>2 {t(lang, 'languages')}</span><span>{len(albums)} {t(lang, 'albums')}</span><span>{photo_count} {t(lang, 'photographs')}</span></p>
-      <p><a class="text-link" href="credits.html">{t(lang, 'credits')}</a></p>
-    </div>
-  </div>
+<section>
+  <h2>{t(lang, 'edition_kicker')}</h2>
+  <p>{t(lang, 'edition_text')}</p>
 </section>"""
 
 
@@ -750,13 +596,12 @@ def chapter_version(lang, content, albums, index):
 
     return f"""<section class="chapter-head">
   <div class="chapter-head__inner">
-    <p class="chapter-num" aria-hidden="true">{page['num']}</p>
+
     <div class="chapter-head__text">
       <h1 class="chapter-title">{esc(page[lang])}</h1>
       <p class="chapter-meta"><span>{t(lang, 'chapter')} {page['num']}</span><span class="dot" aria-hidden="true"></span><span>{minutes} {t(lang, 'minutes')}</span></p>
     </div>
   </div>
-  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </section>
 
 {figure}
@@ -833,21 +678,19 @@ def illustrations_page(content, albums):
     <h1>{t('en', 'gallery_title')}</h1>
     <div class="lead">{lead_en}</div>
   </div>
-  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </section>"""
     head_es = f"""<section class="page-head">
   <div class="page-head__inner">
     <h1>{t('es', 'gallery_title')}</h1>
     <div class="lead">{lead_es}</div>
   </div>
-  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </section>"""
 
     main = f"""{lang_block('en', head_en)}
 {lang_block('es', head_es, hidden=True)}
 <div class="page-body">
   <div class="gallery-toolbar">
-    <div class="filter-list">{''.join(chips)}</div>
+    <details><summary>{bi("Filter by album", "Filtrar por álbum")}</summary><div class="filter-list">{''.join(chips)}</div></details>
     <p class="gallery-count" data-gallery-count>{t('en', 'showing')} {photo_count} {t('en', 'of')} {photo_count} {t('en', 'photographs')}</p>
   </div>
   {gallery_html}
@@ -882,7 +725,6 @@ def bibliography_version(lang, content):
     <h1>{t(lang, 'bibliography')}</h1>
     <p class="lead">{t(lang, 'bib_lead')}</p>
   </div>
-  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </section>
 
 <div class="page-body">
@@ -957,7 +799,6 @@ def glossary_version(lang, content):
     <h1>{t(lang, 'glossary')}</h1>
     <p class="lead">{'Términos, personas y lugares citados en el texto original.' if lang == 'es' else 'Terms, people and places mentioned in the original text.'}</p>
   </div>
-  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </section>
 
 <div class="page-body">
@@ -965,7 +806,7 @@ def glossary_version(lang, content):
     <div class="glossary-search">
       <input type="search" data-glossary-search placeholder="{t(lang, 'search_glossary')}" aria-label="{t(lang, 'search_glossary')}">
     </div>
-    <div class="alphabet">{''.join(alphabet)}</div>
+    <details><summary>{"Filtrar por letra" if lang == "es" else "Filter by letter"}</summary><div class="alphabet">{''.join(alphabet)}</div></details>
     <p class="glossary-count" data-glossary-count>{t(lang, 'showing')} {len(entries)} {t(lang, 'of')} {len(entries)} {t(lang, 'entries')}</p>
   </div>
   <dl class="glossary-list" data-glossary>{''.join(entries)}</dl>
@@ -1001,7 +842,6 @@ def credits_version(lang):
     <h1>{t(lang, 'credits')}</h1>
     <p class="lead">{t(lang, 'credits_lead')}</p>
   </div>
-  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </section>
 
 <div class="page-body">
@@ -1023,6 +863,13 @@ def credits_version(lang):
       <h2>{t(lang, 'source_docs')}</h2>
       <p>{t(lang, 'source_docs_text')}</p>
       <ul>{doc_links}</ul>
+      <h2>{bi("Final documents", "Documentos finales")}</h2>
+      <ul>
+        <li><a href="final.html">{bi("Read online", "Leer en la web")}</a></li>
+        <li><a href="assets/docs/final-es.pdf">Español (PDF)</a></li>
+        <li><a href="assets/docs/final-en.pdf">English (PDF)</a></li>
+        <li><a href="project.html">Los ingleses en Huelva</a> · <a href="assets/docs/final-project.pdf">PDF</a></li>
+      </ul>
     </section>
     <section class="credit-card">
       <h2>{t(lang, 'rights')}</h2>
@@ -1087,8 +934,9 @@ def main():
         if len(content[lang]["sections"]) != len(PAGE_DEFS):
             raise RuntimeError(f"{lang}: expected {len(PAGE_DEFS)} sections")
 
-    for old_dir in ("en", "es"):
-        shutil.rmtree(ROOT / old_dir, ignore_errors=True)
+    write_page(ROOT / "final.html", final_page())
+    project = "<h1>Los ingleses en Huelva</h1>" + final_text("project")
+    write_page(ROOT / "project.html", page_shell("project", "Project", "Proyecto", "", "", project))
 
     write_page(ROOT / "index.html", home_page(content, albums))
     for index, page in enumerate(PAGE_DEFS):
@@ -1099,7 +947,7 @@ def main():
     write_page(ROOT / "credits.html", credits_page(content))
 
     print("Built single-page bilingual site (English default):")
-    print("  index.html + 13 chapters + illustrations, bibliography, glossary, credits")
+    print("  index.html + 13 chapters + final edition + project + illustrations, bibliography, glossary, credits")
     print("  photos:", sum(len(a.get("photos", [])) for a in albums))
 
 

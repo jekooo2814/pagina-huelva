@@ -1,4 +1,4 @@
-# The British in Huelva Province / Los británicos en la provincia de Huelva
+﻿# The British in Huelva Province / Los británicos en la provincia de Huelva
 
 Edición digital bilingüe del proyecto de **Michael Mason** sobre la comunidad británica en la provincia de Huelva entre **1866 y 1945**.
 
@@ -6,7 +6,9 @@ El sitio aparece **en inglés por defecto**. El selector **EN / ES** de la cabec
 
 Incluye el texto íntegro de las dos versiones originales, el prefacio, la bibliografía, el glosario y una galería con las fotografías de la colección pública de Flickr del autor.
 
-Diseño: portada a pantalla completa con la fotografía del muelle de Río Tinto, índice de secciones fijo en la parte superior de todas las páginas, paleta inspirada en el paisaje de Río Tinto (óxido, ocre y cobre) con modo claro y oscuro, y tipografías locales (Fraunces, Source Serif 4 e Inter).
+La web usa una barra lateral y un menú desplegable en móviles, una portada con el muelle de Río Tinto y una columna de lectura. El CSS se encuentra en assets/css/site.css.
+
+La edición anterior se mantiene por capítulos. En **Edición final** se pueden leer las versiones finales en inglés y español, y en **Proyecto** se incluyen las notas y enlaces del tercer PDF. Los textos se generan desde build/final-*.json y los PDF se guardan en assets/docs/.
 
 ## Cómo verlo
 
@@ -20,7 +22,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Y visitar <http://127.0.0.1:8000/>. El parámetro `--bind 127.0.0.1` evita un problema de Python en Windows al escuchar solo en IPv6, que puede dejar la página sin respuesta en `localhost`.
 
-Al abrir el archivo directamente con `file://`, algunos navegadores bloquean las fuentes locales por seguridad; el texto sigue siendo legible con las fuentes del sistema, pero el diseño previsto se ve completo a través del servidor local o de un alojamiento web.
+También puedes abrir index.html directamente en el navegador.
 
 ## Estructura
 
