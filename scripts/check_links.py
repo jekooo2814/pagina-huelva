@@ -16,14 +16,16 @@ def check(target: str, base: Path, source: Path) -> None:
     global checked
     target = target.strip()
     if not target or target.startswith(
-        ("#", "http://", "https://", "mailto:", "tel:", "data:", "//", "var(", "%")
+        ("http://", "https://", "mailto:", "tel:", "data:", "//", "var(", "%")
     ):
         return
     clean = target.split("#", 1)[0].split("?", 1)[0]
     clean = clean.removeprefix("/pagina-huelva/")
-    if not clean:
-        return
-    path = (base / clean).resolve()
+    path = (base / clean).resolve() if clean else source
+    fragment = target.partition("#")[2]
+    if fragment and path.is_file() and path.suffix == ".html":
+        if f'id="{fragment}"' not in path.read_text(encoding="utf-8"):
+            errors.append(f"{source.relative_to(ROOT)} -> {target} (missing id)")
     checked += 1
     if not path.exists():
         errors.append(f"{source.relative_to(ROOT)} -> {target}")

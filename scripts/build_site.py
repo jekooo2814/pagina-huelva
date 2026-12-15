@@ -146,7 +146,7 @@ STRINGS = {
         "rights": "Rights",
         "rights_text": "The text and photographs belong to their respective authors. This digital edition does not alter the original content and links each image back to its Flickr page.",
         "technical": "Technical note",
-        "technical_text": "Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Fraunces, Source Serif 4 and Inter.",
+        "technical_text": "Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Segoe UI and Arial.",
         "download_en": "Original English text (PDF)",
         "download_es": "Original Spanish text (PDF)",
         "download_ill": "Illustrations sheet (PDF)",
@@ -224,7 +224,7 @@ STRINGS = {
         "rights": "Derechos",
         "rights_text": "El texto y las fotografías pertenecen a sus autores. Esta edición digital no altera el contenido original y remite a la colección de Flickr para cada imagen.",
         "technical": "Nota técnica",
-        "technical_text": "Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Fraunces, Source Serif 4 e Inter.",
+        "technical_text": "Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Segoe UI y Arial.",
         "download_en": "Texto original en inglés (PDF)",
         "download_es": "Texto original en español (PDF)",
         "download_ill": "Hoja de ilustraciones (PDF)",
@@ -423,7 +423,6 @@ def base_head(title_en, title_es, desc_en, desc_es):
 <meta property="og:image" content="assets/img/og-cover.jpg">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>(function(){{try{{var t=localStorage.getItem("huelva-theme");if(t==="light"||t==="dark"){{document.documentElement.setAttribute("data-theme",t);}}}}catch(e){{}}}})();</script>
 <script defer src="assets/js/site.js"></script>
@@ -443,15 +442,25 @@ def page_shell(active, title_en, title_es, desc_en, desc_es, main_html):
         for p in PAGE_DEFS
     )
     return base_head(title_en, title_es, desc_en, desc_es) + f"""
-<button class="menu-toggle" aria-controls="sidebar" aria-expanded="false">
-  <span class="open-label">{bi("Menu", "Menú")}</span>
-  <span class="close-label">{bi("Close menu", "Cerrar menú")}</span>
-</button>
-<header id="sidebar">
-  <div class="side-title">{bk("contents")}</div>
+<div class="navbar">
+  <button class="menu-toggle" aria-controls="sidebar" aria-expanded="false">
+  <span class="open-label">{bi("Show index", "Ver índice")}</span>
+  <span class="close-label">{bi("Hide index", "Ocultar índice")}</span>
+  </button>
+  <a class="inicio" href="index.html">{bi("Home", "Inicio")}</a>
+  <a class="fotos" href="illustrations.html">{bi("Photographs","Fotografías")}</a>
+  <div class="header-actions">
+    <span class="lang-switch">
+      <button data-set-lang="en">EN</button>
+      <button data-set-lang="es">ES</button>
+    </span>
+  </div>
+</div>
+<aside id="sidebar">
+  <div class="titulo-bloque">{bk("contents")}</div>
   <nav class="header-nav">
-    <a href="index.html">{bk("home")}</a>
     <div class="chapter-list">{links}</div>
+    <div class="titulo-bloque">{bi("Resources", "Consulta")}</div>
     <div class="resources">
       <a href="illustrations.html">{bi("Illustrations and photographs","Ilustraciones y fotografías")}</a>
       <a href="bibliography.html">{bk("bibliography")}</a>
@@ -464,14 +473,8 @@ def page_shell(active, title_en, title_es, desc_en, desc_es, main_html):
       <a href="credits.html">{bi("Credits and PDFs","Créditos y PDF")}</a>
     </details>
   </nav>
-  <div class="header-actions">
-    <span class="lang-switch">
-      <button data-set-lang="en">EN</button>
-      <button data-set-lang="es">ES</button>
-    </span>
-  </div>
-</header>
-<main id="main">
+</aside>
+<main class="contenedor" id="main">
 {main_html}
 </main>
 <footer>
@@ -553,14 +556,16 @@ def home_version(lang, content, albums):
     )
     final = json.loads((BUILD / f"final-{lang}.json").read_text(encoding="utf8"))
     quote = final[0][2].split(". ")[1] + "."
-    return f"""<section class="cover">
-  <h1>{LANGS[lang]['hero_title']}</h1>
+    return f"""<section class="hero">
+  <h1>{LANGS[lang]["running_title"]}</h1>
+  <p class="datos">Michael Mason · 1866–1945</p>
   <p>{t(lang, 'cover_subtitle')}</p>
-  <div class="byline"><span>Michael Mason</span><span>1866–1945</span></div>
   <figure>
     <img src="assets/img/cover-muelle.jpg" alt="{t(lang, 'cover_alt')}">
     <figcaption>{t(lang, 'cover_caption')}</figcaption>
   </figure>
+</section>
+<section class="tarjeta">
   <blockquote>
     <p>{esc(quote)}</p>
     <cite><a href="final.html#{lang}-1">{'Prefacio de la edición final' if lang == 'es' else 'Preface to the final edition'}</a></cite>
@@ -721,7 +726,7 @@ def illustrations_page(content, albums):
 {lang_block('es', head_es, hidden=True)}
 <div class="page-body">
   <div class="gallery-toolbar">
-    <details><summary>{bi("Filter by album", "Filtrar por álbum")}</summary><div class="filter-list">{''.join(chips)}</div></details>
+    <details class="albums"><summary>{bi("Filter by album", "Filtrar por álbum")}</summary><div class="filter-list">{''.join(chips)}</div></details>
     <p class="gallery-count" data-gallery-count>{t('en', 'showing')} {photo_count} {t('en', 'of')} {photo_count} {t('en', 'photographs')}</p>
   </div>
   {gallery_html}
@@ -731,6 +736,7 @@ def illustrations_page(content, albums):
 <dialog id="lightbox" class="lightbox" aria-label="{t('en', 'illustrations')} / {t('es', 'illustrations')}">
   <button class="lightbox__close" type="button" data-aria-en="Close" data-aria-es="Cerrar" aria-label="Close">{bi("Close", "Cerrar")}</button>
   <button class="lightbox__prev" type="button" data-aria-en="Previous photograph" data-aria-es="Fotografía anterior" aria-label="Previous photograph">{bk("previous")}</button>
+  <button class="lightbox__next" type="button" data-aria-en="Next photograph" data-aria-es="Fotografía siguiente" aria-label="Next photograph">{bk("next")}</button>
   <figure class="lightbox__figure">
     <div class="lightbox__img-wrap"><img id="lightbox-img" alt=""></div>
     <figcaption class="lightbox__cap">
@@ -738,7 +744,7 @@ def illustrations_page(content, albums):
       <a id="lightbox-link" href="#" target="_blank" rel="noopener">{bi(esc(t('en', 'open_flickr')), esc(t('es', 'open_flickr')))}</a>
     </figcaption>
   </figure>
-  <button class="lightbox__next" type="button" data-aria-en="Next photograph" data-aria-es="Fotografía siguiente" aria-label="Next photograph">{bk("next")}</button>
+
 </dialog>"""
 
     title_en = f"{t('en', 'illustrations')} — {LANGS['en']['book_short']}"
@@ -762,6 +768,11 @@ def bibliography_version(lang, content):
   <div class="narrow">
     <ol class="bibliography">{entries}</ol>
     <p class="source-note">{t(lang, 'source_note')}</p>
+    <h2>{'Archivos para ampliar la lectura' if lang == 'es' else 'Archives for further reading'}</h2>
+    <p><a href="https://fundacionriotinto.es/areas-de-actividad/">Fundación Río Tinto</a>.
+      {'El Archivo Histórico Minero conserva documentos de las empresas que trabajaron en Riotinto y otras zonas de la Faja Pirítica Ibérica.' if lang == 'es' else 'The mining archive preserves company records from Riotinto and other parts of the Iberian Pyrite Belt.'}</p>
+    <p><a href="https://www.juntadeandalucia.es/cultura/archivos/web_es/contenido?id=61310363-cf2f-11e1-8565-000ae4865a5f&amp;idActivo=&amp;idContArch=b543b490-2f17-11de-8d2f-00e000a6f9bf">Archivo Histórico Provincial de Huelva</a>.
+      {'La colección reúne 217 fotografías de las condiciones de trabajo en Minas de Riotinto y Huelva en 1964.' if lang == 'es' else 'A collection of 217 photographs documents working conditions in Minas de Riotinto and Huelva in 1964.'}</p>
   </div>
 </div>"""
 
@@ -813,9 +824,10 @@ def glossary_version(lang, content):
             f"<dt>{esc(term)}</dt><dd>{esc(definition)}</dd></div>"
         )
 
-    letters = [chr(ord("A") + i) for i in range(26)]
-    if lang == "es":
-        letters.insert(14, "Ñ")
+    alphabet_order = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
+    initials = {normalize(item["term"])[0:1].upper() if not item["term"].upper().startswith("Ñ") else "Ñ"
+                for item in content["glossary"]}
+    letters = [letter for letter in alphabet_order if letter in initials]
     alphabet = [
         f'<button class="is-active" type="button" data-letter="*" aria-pressed="true">{t(lang, "all")}</button>'
     ]
@@ -837,7 +849,7 @@ def glossary_version(lang, content):
     <div class="glossary-search">
       <input type="search" data-glossary-search placeholder="{t(lang, 'search_glossary')}" aria-label="{t(lang, 'search_glossary')}">
     </div>
-    <details><summary>{"Filtrar por letra" if lang == "es" else "Filter by letter"}</summary><div class="alphabet">{''.join(alphabet)}</div></details>
+    <div class="alphabet">{''.join(alphabet)}</div>
     <p class="glossary-count" data-glossary-count>{t(lang, 'showing')} {len(entries)} {t(lang, 'of')} {len(entries)} {t(lang, 'entries')}</p>
   </div>
   <dl class="glossary-list" data-glossary>{''.join(entries)}</dl>

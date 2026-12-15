@@ -81,7 +81,9 @@
   function updateGalleryCount() {
     if (!galleryCount || !galleryGrid) return;
     var total = galleryGrid.querySelectorAll(".photo-card").length;
-    galleryCount.textContent =
+    var selected = document.querySelector("[data-filter].is-active");
+    var name = selected && selected.dataset.filter !== "*" ? selected.textContent + " · " : "";
+    galleryCount.textContent = name +
       lab("showing") + " " + visiblePhotos().length + " " + lab("of") + " " + total + " " + lab("photos");
   }
 
@@ -97,6 +99,11 @@
         card.hidden = filter !== "*" && card.getAttribute("data-album") !== filter;
       });
       updateGalleryCount();
+      var albums = button.closest("details");
+      if (albums) {
+        albums.open = false;
+        albums.querySelector("summary").focus();
+      }
     });
   });
 
@@ -212,7 +219,8 @@
       all.forEach(function (entry) {
         var term = normalize(entry.getAttribute("data-term"));
         var text = normalize(entry.textContent);
-        var matchesLetter = activeLetter === "*" || term.charAt(0) === activeLetter;
+        var initial = entry.querySelector("dt").textContent.trim().charAt(0).toLowerCase();
+        var matchesLetter = activeLetter === "*" || (initial === "ñ" ? initial : normalize(initial)) === activeLetter;
         var matchesQuery = !query || term.indexOf(query) !== -1 || text.indexOf(query) !== -1;
         var visible = matchesLetter && matchesQuery;
         entry.hidden = !visible;
@@ -225,10 +233,19 @@
       if (empty) empty.hidden = shown !== 0;
     }
 
-    if (search) search.addEventListener("input", filterGlossary);
+    if (search) search.addEventListener("input", function () {
+      activeLetter = "*";
+      letterButtons.forEach(function (item) {
+        var all = item.dataset.letter === "*";
+        item.classList.toggle("is-active", all);
+        item.setAttribute("aria-pressed", String(all));
+      });
+      filterGlossary();
+    });
 
     letterButtons.forEach(function (button) {
       button.addEventListener("click", function () {
+        if (search) search.value = "";
         activeLetter = button.getAttribute("data-letter");
         letterButtons.forEach(function (item) {
           item.classList.toggle("is-active", item === button);
@@ -252,7 +269,7 @@
 
   function applyLanguage(lang, persist) {
     currentLang = lang === "es" ? "es" : "en";
-    if (themeButton) themeButton.textContent = currentLang === "es" ? "Modo oscuro" : "Dark mode";
+    if (themeButton) renderTheme();
     document.documentElement.lang = currentLang;
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-lang-block]"), function (el) {
@@ -309,7 +326,25 @@
 
   langButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      applyLanguage(button.getAttribute("data-set-lang"), true);
+      var lang = button.dataset.setLang;
+      if (lang === currentLang) return;
+      var anchor = location.hash;
+      var index = /^#contents-/.test(anchor);
+      var page = /^#(en|es)-/.test(anchor);
+      if (page) {
+        var target = document.querySelectorAll('[data-lang-block="' + lang + '"] h2');
+        var number = Number(anchor.split("-")[1]);
+        var oldLinks = document.querySelectorAll('[data-lang-block="' + currentLang + '"] a[href^="#"]');
+        var newLinks = document.querySelectorAll('[data-lang-block="' + lang + '"] a[href^="#"]');
+        var position = Array.from(oldLinks).findIndex(function (link) { return link.hash === anchor; });
+        anchor = position >= 0 ? newLinks[position].hash : "#" + lang + "-" + Math.min(number, target.length);
+      }
+      applyLanguage(lang, true);
+      if (index) anchor = "#contents-" + lang;
+      if (index || page) {
+        history.replaceState(null, "", anchor);
+        document.getElementById(anchor.slice(1)).scrollIntoView();
+      }
     });
   });
 
@@ -354,8 +389,11 @@
   }
 
   function renderTheme() {
-    if (!rootEl.hasAttribute("data-theme")) rootEl.setAttribute("data-theme", isDark() ? "dark" : "light");
-    if (themeButton) themeButton.setAttribute("aria-pressed", isDark() ? "true" : "false");
+    var dark = isDark();
+    if (!themeButton) return;
+    themeButton.textContent = currentLang === "es"
+      ? (dark ? "Modo claro" : "Modo oscuro")
+      : (dark ? "Light mode" : "Dark mode");
   }
 
   function setTheme(mode, persist) {
@@ -363,6 +401,7 @@
     renderTheme();
     if (persist) {
       try {
+        storedTheme = mode;
         localStorage.setItem(THEME_KEY, mode);
       } catch (error) {
         /* Storage can be blocked; the choice then lasts for this page only. */
@@ -380,15 +419,12 @@
     rootEl.setAttribute("data-theme", storedTheme);
   }
 
+  if (!rootEl.hasAttribute("data-theme")) setTheme(isDark() ? "dark" : "light", false);
   var headerActions = document.querySelector(".header-actions");
   if (headerActions) {
     themeButton = document.createElement("button");
     themeButton.type = "button";
     themeButton.className = "theme-toggle";
-    themeButton.setAttribute("data-aria-en", "Dark theme");
-    themeButton.setAttribute("data-aria-es", "Tema oscuro");
-    themeButton.setAttribute("aria-label", "Dark theme");
-    themeButton.textContent = currentLang === "es" ? "Modo oscuro" : "Dark mode";
     themeButton.addEventListener("click", function () {
       setTheme(isDark() ? "light" : "dark", true);
     });
@@ -396,8 +432,8 @@
     renderTheme();
     if (systemQuery && systemQuery.addEventListener) {
       systemQuery.addEventListener("change", function () {
-        if (rootEl.getAttribute("data-theme") !== "dark" && rootEl.getAttribute("data-theme") !== "light") {
-          renderTheme();
+        if (!storedTheme) {
+          setTheme(systemQuery.matches ? "dark" : "light", false);
         }
       });
     }
@@ -416,6 +452,13 @@
     stored = null;
   }
   var hashed = location.hash === "#contents-es" ? "es" : location.hash === "#contents-en" ? "en" : null;
+  window.addEventListener("hashchange", function () {
+    var hash = location.hash.match(/^#(?:contents-(en|es)|(en|es)-[0-9]+)$/);
+    if (!hash) return;
+    applyLanguage(hash[1] || hash[2], false);
+    var destination = document.getElementById(location.hash.slice(1));
+    if (destination) destination.scrollIntoView();
+  });
   var pageHash = location.hash.match(/^#(en|es)-\d+$/);
   if (pageHash) hashed = pageHash[1];
   applyLanguage(hashed || (stored === "es" ? "es" : "en"), false);

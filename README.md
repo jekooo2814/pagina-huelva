@@ -6,7 +6,7 @@ El sitio aparece **en inglés por defecto**. El selector **EN / ES** de la cabec
 
 Incluye el texto íntegro de las dos versiones originales, el prefacio, la bibliografía, el glosario y una galería con las fotografías de la colección pública de Flickr del autor.
 
-La web usa una barra lateral con el índice completo y un apartado desplegable de documentos, una portada con el muelle de Río Tinto y una columna de lectura. El CSS se encuentra en assets/css/site.css.
+La web usa una cabecera fija con los controles de idioma y tema, una barra lateral con el índice completo y un apartado desplegable de documentos, una portada con el muelle de Río Tinto y una columna de lectura. El CSS se encuentra en assets/css/site.css.
 
 La edición anterior se mantiene por capítulos. En **Edición final** se pueden leer las versiones finales en inglés y español, y en **Proyecto** se incluyen las notas y enlaces del tercer PDF. Los textos se generan desde build/final-*.json y los PDF se guardan en assets/docs/.
 
@@ -34,8 +34,8 @@ consulta/                  Galería, bibliografía, glosario, créditos, edició
 abrir-sitio.bat            Inicia el servidor local en Windows y abre el navegador
 
 assets/
-  css/site.css             Diseño completo del sitio (la versión anterior está en build/legacy-css/)
-  css/fonts.css            Tipografías locales
+  css/site.css             Diseño de la web con Segoe UI y Arial
+  css/fonts.css            Tipografías de la versión anterior
   fonts/                   Fraunces, Source Serif 4 e Inter (OFL)
   js/site.js               Cambio de idioma, navegación, filtros y visor
   img/gallery/             Fotografías publicadas y miniaturas
@@ -60,7 +60,7 @@ Para cambiar el diseño edita assets/css/site.css. Los HTML se regeneran con scr
 Los scripts están pensados para ejecutarse desde la raíz del proyecto:
 
 ```powershell
-python scripts/fetch_fonts.py           # Tipografías locales -> assets/fonts/
+python scripts/fetch_fonts.py           # Tipografías de la versión anterior -> assets/fonts/
 python scripts/extract_structured.py   # PDF -> build/content_es.json / content_en.json
 python scripts/fetch_albums.py         # Álbumes públicos de Flickr -> build/albums_full.json
 python scripts/download_photos.py      # Descarga y optimiza las fotografías

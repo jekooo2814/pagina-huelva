@@ -14,20 +14,28 @@
 <meta property="og:image" content="../assets/img/og-cover.jpg">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <script>(function(){try{var t=localStorage.getItem("huelva-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
 <script defer src="../assets/js/site.js"></script>
 </head>
 <body id="top" data-title-en="Credits — The British in Huelva" data-title-es="Créditos — Los británicos en Huelva" data-description-en="Information about the work, the source documents and the photographs in this digital edition." data-description-es="Información sobre la obra, los documentos de origen y las fotografías de esta edición digital.">
-<button class="menu-toggle" aria-controls="sidebar" aria-expanded="false">
-  <span class="open-label"><span data-lang-text="en" lang="en">Menu</span><span data-lang-text="es" lang="es" hidden>Menú</span></span>
-  <span class="close-label"><span data-lang-text="en" lang="en">Close menu</span><span data-lang-text="es" lang="es" hidden>Cerrar menú</span></span>
-</button>
-<header id="sidebar">
-  <div class="side-title"><span data-lang-text="en" lang="en">Contents</span><span data-lang-text="es" lang="es" hidden>Índice</span></div>
+<div class="navbar">
+  <button class="menu-toggle" aria-controls="sidebar" aria-expanded="false">
+  <span class="open-label"><span data-lang-text="en" lang="en">Show index</span><span data-lang-text="es" lang="es" hidden>Ver índice</span></span>
+  <span class="close-label"><span data-lang-text="en" lang="en">Hide index</span><span data-lang-text="es" lang="es" hidden>Ocultar índice</span></span>
+  </button>
+  <a class="inicio" href="../index.html"><span data-lang-text="en" lang="en">Home</span><span data-lang-text="es" lang="es" hidden>Inicio</span></a>
+  <a class="fotos" href="illustrations.html"><span data-lang-text="en" lang="en">Photographs</span><span data-lang-text="es" lang="es" hidden>Fotografías</span></a>
+  <div class="header-actions">
+    <span class="lang-switch">
+      <button data-set-lang="en">EN</button>
+      <button data-set-lang="es">ES</button>
+    </span>
+  </div>
+</div>
+<aside id="sidebar">
+  <div class="titulo-bloque"><span data-lang-text="en" lang="en">Contents</span><span data-lang-text="es" lang="es" hidden>Índice</span></div>
   <nav class="header-nav">
-    <a href="../index.html"><span data-lang-text="en" lang="en">Cover</span><span data-lang-text="es" lang="es" hidden>Portada</span></a>
     <div class="chapter-list"><a href="../capitulos/introduction.html"><span class="number">01</span><span data-lang-text="en" lang="en">Introduction</span><span data-lang-text="es" lang="es" hidden>Introducción</span></a>
 <a href="../capitulos/tharsis-la-zarza.html"><span class="number">02</span><span data-lang-text="en" lang="en">Tharsis &amp; La Zarza</span><span data-lang-text="es" lang="es" hidden>Tharsis y La Zarza</span></a>
 <a href="../capitulos/valverde.html"><span class="number">03</span><span data-lang-text="en" lang="en">Valverde</span><span data-lang-text="es" lang="es" hidden>Valverde</span></a>
@@ -41,6 +49,7 @@
 <a href="../capitulos/claim-to-fame.html"><span class="number">11</span><span data-lang-text="en" lang="en">Claim to fame</span><span data-lang-text="es" lang="es" hidden>Por qué Huelva es famosa</span></a>
 <a href="../capitulos/endpiece.html"><span class="number">12</span><span data-lang-text="en" lang="en">Endpiece</span><span data-lang-text="es" lang="es" hidden>Pieza final</span></a>
 <a href="../capitulos/conclusion.html"><span class="number">13</span><span data-lang-text="en" lang="en">Conclusion · Isabel Naylor</span><span data-lang-text="es" lang="es" hidden>Conclusión · Isabel Naylor</span></a></div>
+    <div class="titulo-bloque"><span data-lang-text="en" lang="en">Resources</span><span data-lang-text="es" lang="es" hidden>Consulta</span></div>
     <div class="resources">
       <a href="illustrations.html"><span data-lang-text="en" lang="en">Illustrations and photographs</span><span data-lang-text="es" lang="es" hidden>Ilustraciones y fotografías</span></a>
       <a href="bibliography.html"><span data-lang-text="en" lang="en">Bibliography</span><span data-lang-text="es" lang="es" hidden>Bibliografía</span></a>
@@ -53,14 +62,8 @@
       <a href="credits.html"><span data-lang-text="en" lang="en">Credits and PDFs</span><span data-lang-text="es" lang="es" hidden>Créditos y PDF</span></a>
     </details>
   </nav>
-  <div class="header-actions">
-    <span class="lang-switch">
-      <button data-set-lang="en">EN</button>
-      <button data-set-lang="es">ES</button>
-    </span>
-  </div>
-</header>
-<main id="main">
+</aside>
+<main class="contenedor" id="main">
 <div data-lang-block="en" lang="en"><section class="page-head">
   <div class="page-head__inner">
     <h1>Credits</h1>
@@ -101,7 +104,7 @@
     </section>
     <section class="credit-card">
       <h2>Technical note</h2>
-      <p>Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Fraunces, Source Serif 4 and Inter.</p>
+      <p>Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Segoe UI and Arial.</p>
     </section>
   </div>
 </div></div><div data-lang-block="es" lang="es" hidden><section class="page-head">
@@ -144,7 +147,7 @@
     </section>
     <section class="credit-card">
       <h2>Nota técnica</h2>
-      <p>Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Fraunces, Source Serif 4 e Inter.</p>
+      <p>Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Segoe UI y Arial.</p>
     </section>
   </div>
 </div></div>
