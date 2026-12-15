@@ -6,7 +6,7 @@ El sitio aparece **en inglés por defecto**. El selector **EN / ES** de la cabec
 
 Incluye el texto íntegro de las dos versiones originales, el prefacio, la bibliografía, el glosario y una galería con las fotografías de la colección pública de Flickr del autor.
 
-La web usa una barra lateral y un menú desplegable en móviles, una portada con el muelle de Río Tinto y una columna de lectura. El CSS se encuentra en assets/css/site.css.
+La web usa una barra lateral con el índice completo y un apartado desplegable de documentos, una portada con el muelle de Río Tinto y una columna de lectura. El CSS se encuentra en assets/css/site.css.
 
 La edición anterior se mantiene por capítulos. En **Edición final** se pueden leer las versiones finales en inglés y español, y en **Proyecto** se incluyen las notas y enlaces del tercer PDF. Los textos se generan desde build/final-*.json y los PDF se guardan en assets/docs/.
 

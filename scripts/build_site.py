@@ -45,7 +45,7 @@ PAGE_DEFS = [
     {"slug": "rio-tinto", "num": "04", "es": "La Compañía Minera Río Tinto", "en": "The Río Tinto Mining Company",
      "short_es": "Río Tinto", "short_en": "Río Tinto", "photo": ("10-corta-atalaya", 0)},
     {"slug": "relations", "num": "05", "es": "Las relaciones de la Compañía Río Tinto con la gente", "en": "The Río Tinto Company’s Relations with the People",
-     "short_es": "La gente", "short_en": "The people", "photo": ("09-bella-vista", 0)},
+     "short_es": "La compañía y la población", "short_en": "Company and community", "photo": ("09-bella-vista", 0)},
     {"slug": "after-wwi", "num": "06", "es": "La Compañía Río Tinto después de la Primera Guerra Mundial", "en": "The Río Tinto Company after the First World War",
      "short_es": "Tras la Gran Guerra", "short_en": "After the Great War", "photo": ("11-rio-tinto-railway", 0)},
     {"slug": "civil-war", "num": "07", "es": "Las compañías mineras y la Guerra Civil española", "en": "The Mining Companies and the Spanish Civil War",
@@ -61,7 +61,7 @@ PAGE_DEFS = [
     {"slug": "endpiece", "num": "12", "es": "Pieza final", "en": "Endpiece",
      "short_es": "Pieza final", "short_en": "Endpiece", "photo": ("13-nerva-pena-de-hierro", 0)},
     {"slug": "conclusion", "num": "13", "es": "Conclusión: Isabel Naylor Méndez", "en": "Conclusion: Isabel Naylor Méndez",
-     "short_es": "Conclusión", "short_en": "Conclusion", "photo": ("07-cerro-colorado", 0)},
+     "short_es": "Conclusión · Isabel Naylor", "short_en": "Conclusion · Isabel Naylor", "photo": ("07-cerro-colorado", 0)},
 ]
 
 APPENDIX_DEFS = [
@@ -146,7 +146,7 @@ STRINGS = {
         "rights": "Rights",
         "rights_text": "The text and photographs belong to their respective authors. This digital edition does not alter the original content and links each image back to its Flickr page.",
         "technical": "Technical note",
-        "technical_text": "Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Arial and Georgia.",
+        "technical_text": "Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Fraunces, Source Serif 4 and Inter.",
         "download_en": "Original English text (PDF)",
         "download_es": "Original Spanish text (PDF)",
         "download_ill": "Illustrations sheet (PDF)",
@@ -224,7 +224,7 @@ STRINGS = {
         "rights": "Derechos",
         "rights_text": "El texto y las fotografías pertenecen a sus autores. Esta edición digital no altera el contenido original y remite a la colección de Flickr para cada imagen.",
         "technical": "Nota técnica",
-        "technical_text": "Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Arial y Georgia.",
+        "technical_text": "Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Fraunces, Source Serif 4 e Inter.",
         "download_en": "Texto original en inglés (PDF)",
         "download_es": "Texto original en español (PDF)",
         "download_ill": "Hoja de ilustraciones (PDF)",
@@ -423,6 +423,7 @@ def base_head(title_en, title_es, desc_en, desc_es):
 <meta property="og:image" content="assets/img/og-cover.jpg">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>(function(){{try{{var t=localStorage.getItem("huelva-theme");if(t==="light"||t==="dark"){{document.documentElement.setAttribute("data-theme",t);}}}}catch(e){{}}}})();</script>
 <script defer src="assets/js/site.js"></script>
@@ -436,23 +437,32 @@ def lang_block(lang, inner, hidden=False):
 
 
 def page_shell(active, title_en, title_es, desc_en, desc_es, main_html):
+    links = "\n".join(
+        f'<a href="{p["slug"]}.html"><span class="number">{p["num"]}</span>'
+        f'{bi(esc(p["short_en"]), esc(p["short_es"]))}</a>'
+        for p in PAGE_DEFS
+    )
     return base_head(title_en, title_es, desc_en, desc_es) + f"""
 <button class="menu-toggle" aria-controls="sidebar" aria-expanded="false">
   <span class="open-label">{bi("Menu", "Menú")}</span>
   <span class="close-label">{bi("Close menu", "Cerrar menú")}</span>
 </button>
 <header id="sidebar">
+  <div class="side-title">{bk("contents")}</div>
   <nav class="header-nav">
     <a href="index.html">{bk("home")}</a>
-    <a href="index.html#contents-en" data-home-contents>{bk("contents")}</a>
-    <a href="final.html">{bi("Final edition", "Edición final")}</a>
-    <hr>
-    <a href="illustrations.html">{bi("Photographs","Fotografías")}</a>
-    <a href="bibliography.html">{bk("bibliography")}</a>
-    <a href="glossary.html">{bk("glossary")}</a>
-    <hr>
-    <a href="project.html">{bi("Project", "Proyecto")}</a>
-    <a href="credits.html">{bi("Credits and PDFs","Créditos y PDF")}</a>
+    <div class="chapter-list">{links}</div>
+    <div class="resources">
+      <a href="illustrations.html">{bi("Illustrations and photographs","Ilustraciones y fotografías")}</a>
+      <a href="bibliography.html">{bk("bibliography")}</a>
+      <a href="glossary.html">{bk("glossary")}</a>
+    </div>
+    <details class="documents">
+      <summary>{bi("Documents","Documentos")}</summary>
+      <a href="final.html">{bi("Final edition", "Edición final")}</a>
+      <a href="project.html">{bi("Project", "Proyecto")}</a>
+      <a href="credits.html">{bi("Credits and PDFs","Créditos y PDF")}</a>
+    </details>
   </nav>
   <div class="header-actions">
     <span class="lang-switch">
@@ -477,8 +487,15 @@ def final_text(code):
     pages = json.loads((BUILD / f"final-{code}.json").read_text(encoding="utf8"))
     label = "Page" if code == "en" else "Página"
     parts = [f'<a href="assets/docs/final-{code}.pdf">PDF · {len(pages)} {label.lower()}s</a>']
-    headings = {b: i for i, page in enumerate(pages, 1) if i > 2
-                for b in page if b.isupper() and b in pages[1] and code != "project"}
+    headings = {}
+    if code in FINAL_PAGES:
+        # El PDF inglés une varias entradas del índice en la misma línea.
+        if code == "en":
+            for title in ("THE RÍO TINTO COMPANY AFTER", "THE FOREIGN COMMUNITIES", "GLOSSARY"):
+                pages[1] = [part for line in pages[1]
+                            for part in re.split(" (?=" + title + ")", line)]
+        appendix = [97, 97, 99] if code == "es" else [93, 93, 95]
+        headings = dict(zip(pages[1][1:], FINAL_PAGES[code] + appendix, strict=True))
     for number, blocks in enumerate(pages, 1):
         parts.append(f'<h2 id="{code}-{number}">{label} {number}</h2>')
         for block in blocks:
@@ -534,14 +551,20 @@ def home_version(lang, content, albums):
         f'<li><time>{year}</time> {t(lang, "tl_" + year)}</li>'
         for year in ("1866", "1873", "1936", "1945")
     )
+    final = json.loads((BUILD / f"final-{lang}.json").read_text(encoding="utf8"))
+    quote = final[0][2].split(". ")[1] + "."
     return f"""<section class="cover">
-  <p class="byline">Michael Mason · 1866–1945</p>
   <h1>{LANGS[lang]['hero_title']}</h1>
   <p>{t(lang, 'cover_subtitle')}</p>
+  <div class="byline"><span>Michael Mason</span><span>1866–1945</span></div>
   <figure>
     <img src="assets/img/cover-muelle.jpg" alt="{t(lang, 'cover_alt')}">
     <figcaption>{t(lang, 'cover_caption')}</figcaption>
   </figure>
+  <blockquote>
+    <p>{esc(quote)}</p>
+    <cite><a href="final.html#{lang}-1">{'Prefacio de la edición final' if lang == 'es' else 'Preface to the final edition'}</a></cite>
+  </blockquote>
 </section>
 <section id="contents-{lang}">
   <h2>{t(lang, 'contents')}</h2>
@@ -562,7 +585,14 @@ def home_version(lang, content, albums):
 </section>"""
 
 
+FINAL_PAGES = {
+    "es": [3, 6, 9, 11, 19, 26, 28, 45, 51, 69, 78, 93, 96],
+    "en": [3, 6, 9, 11, 19, 26, 28, 44, 50, 67, 75, 89, 92],
+}
+
+
 def chapter_version(lang, content, albums, index):
+    final_page_number = FINAL_PAGES[lang][index]
     section = content["sections"][index]
     page = PAGE_DEFS[index]
     minutes = reading_minutes(section["paragraphs"])
@@ -610,6 +640,7 @@ def chapter_version(lang, content, albums, index):
   <article class="article-body" lang="{lang}">
     {body}
   </article>
+  <p class="edition-link"><a href="final.html#{lang}-{final_page_number}">{'Edición final, página' if lang == 'es' else 'Final edition, page'} {final_page_number}</a></p>
 </div>
 
 <nav class="chapter-nav" aria-label="{t(lang, 'toc')}">

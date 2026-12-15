@@ -403,6 +403,12 @@
     }
   }
 
+  var documents = document.querySelector(".documents");
+  if (documents.querySelector("[aria-current]")) documents.open = true;
+  documents.addEventListener("toggle", function () {
+    if (documents.open) documents.scrollIntoView({block: "nearest"});
+  });
+
   var stored = null;
   try {
     stored = localStorage.getItem(LANG_KEY);
@@ -410,5 +416,7 @@
     stored = null;
   }
   var hashed = location.hash === "#contents-es" ? "es" : location.hash === "#contents-en" ? "en" : null;
+  var pageHash = location.hash.match(/^#(en|es)-\d+$/);
+  if (pageHash) hashed = pageHash[1];
   applyLanguage(hashed || (stored === "es" ? "es" : "en"), false);
 })();
