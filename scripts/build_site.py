@@ -146,7 +146,7 @@ STRINGS = {
         "rights": "Rights",
         "rights_text": "The text and photographs belong to their respective authors. This digital edition does not alter the original content and links each image back to its Flickr page.",
         "technical": "Technical note",
-        "technical_text": "Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Segoe UI and Arial.",
+        "technical_text": "Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Fraunces, Inter and Source Serif 4.",
         "download_en": "Original English text (PDF)",
         "download_es": "Original Spanish text (PDF)",
         "download_ill": "Illustrations sheet (PDF)",
@@ -224,7 +224,7 @@ STRINGS = {
         "rights": "Derechos",
         "rights_text": "El texto y las fotografías pertenecen a sus autores. Esta edición digital no altera el contenido original y remite a la colección de Flickr para cada imagen.",
         "technical": "Nota técnica",
-        "technical_text": "Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Segoe UI y Arial.",
+        "technical_text": "Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Fraunces, Inter y Source Serif 4.",
         "download_en": "Texto original en inglés (PDF)",
         "download_es": "Texto original en español (PDF)",
         "download_ill": "Hoja de ilustraciones (PDF)",
@@ -415,7 +415,7 @@ def base_head(title_en, title_es, desc_en, desc_es):
 <title>{esc(title_en)}</title>
 <meta name="description" content="{esc(desc_en)}">
 <meta name="author" content="Michael Mason">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#151515">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title_en)}">
@@ -423,8 +423,9 @@ def base_head(title_en, title_es, desc_en, desc_es):
 <meta property="og:image" content="assets/img/og-cover.jpg">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/site.css">
-<script>(function(){{try{{var t=localStorage.getItem("huelva-theme");if(t==="light"||t==="dark"){{document.documentElement.setAttribute("data-theme",t);}}}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var t=localStorage.getItem("archive-theme");if(t==="light"||t==="dark"){{document.documentElement.setAttribute("data-theme",t);}}}}catch(e){{}}}})();</script>
 <script defer src="assets/js/site.js"></script>
 </head>
 <body id="top" data-title-en="{esc(title_en)}" data-title-es="{esc(title_es)}" data-description-en="{esc(desc_en)}" data-description-es="{esc(desc_es)}">"""
@@ -449,6 +450,7 @@ def page_shell(active, title_en, title_es, desc_en, desc_es, main_html):
   </button>
   <a class="inicio" href="index.html">{bi("Home", "Inicio")}</a>
   <a class="fotos" href="illustrations.html">{bi("Photographs","Fotografías")}</a>
+  <a class="archivo" href="credits.html">{bi("Documents","Documentos")}</a>
   <div class="header-actions">
     <span class="lang-switch">
       <button data-set-lang="en">EN</button>
@@ -556,14 +558,35 @@ def home_version(lang, content, albums):
     )
     final = json.loads((BUILD / f"final-{lang}.json").read_text(encoding="utf8"))
     quote = final[0][2].split(". ")[1] + "."
+    photos = {photo["id"]: photo for album in albums for photo in album["photos"]}
+    scenes = [
+        ("54380861767", "Paisaje minero de Riotinto", "Riotinto mining landscape"),
+        ("54382246359", "Barrio Reina Victoria, Huelva", "Reina Victoria neighbourhood, Huelva"),
+        ("54381997684", "Filón Sur", "Filón Sur"),
+        ("54382235774", "Instalaciones mineras", "Mine buildings"),
+    ]
+    cover = "assets/img/cover-muelle.jpg"
+    slides = [(cover, cover, t(lang, "cover_caption"))]
+    for key, spanish, english in scenes:
+        photo = photos[key]
+        slides.append((photo["full"], photo["thumb"], spanish if lang == "es" else english))
+    thumbnails = "".join(
+        f'<button type="button" class="slide" data-full="{src}" aria-label="{esc(label)}" '
+        f'aria-pressed="{str(i == 0).lower()}"><img src="{thumb}" alt=""></button>'
+        for i, (src, thumb, label) in enumerate(slides)
+    )
     return f"""<section class="hero">
-  <h1>{LANGS[lang]["running_title"]}</h1>
-  <p class="datos">Michael Mason · 1866–1945</p>
-  <p>{t(lang, 'cover_subtitle')}</p>
-  <figure>
-    <img src="assets/img/cover-muelle.jpg" alt="{t(lang, 'cover_alt')}">
-    <figcaption>{t(lang, 'cover_caption')}</figcaption>
-  </figure>
+  <img class="portada" src="{cover}" alt="{t(lang, 'cover_alt')}" fetchpriority="high">
+  <div class="presentacion">
+    <h1>{LANGS[lang]['hero_title']}</h1>
+    <p>{t(lang, 'cover_subtitle')}</p>
+    <div class="datos">Michael Mason <span>1866–1945</span></div>
+    <a class="leer" href="introduction.html">{'Comenzar a leer' if lang == 'es' else 'Start reading'}</a>
+  </div>
+  <div class="seleccion">
+    <div class="pie-foto" aria-live="polite"><span>01 / 05</span> <strong>{t(lang, 'cover_caption')}</strong></div>
+    <div class="miniaturas">{thumbnails}</div>
+  </div>
 </section>
 <section class="tarjeta">
   <blockquote>
@@ -712,13 +735,13 @@ def illustrations_page(content, albums):
     head_en = f"""<section class="page-head">
   <div class="page-head__inner">
     <h1>{t('en', 'gallery_title')}</h1>
-    <div class="lead">{lead_en}</div>
+
   </div>
 </section>"""
     head_es = f"""<section class="page-head">
   <div class="page-head__inner">
     <h1>{t('es', 'gallery_title')}</h1>
-    <div class="lead">{lead_es}</div>
+
   </div>
 </section>"""
 
@@ -730,6 +753,8 @@ def illustrations_page(content, albums):
     <p class="gallery-count" data-gallery-count>{t('en', 'showing')} {photo_count} {t('en', 'of')} {photo_count} {t('en', 'photographs')}</p>
   </div>
   {gallery_html}
+  {lang_block("en", lead_en)}
+  {lang_block("es", lead_es, hidden=True)}
   <p class="gallery-note">{bi(esc(note_en), esc(note_es))}</p>
 </div>
 

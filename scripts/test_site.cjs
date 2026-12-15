@@ -11,13 +11,21 @@ const base = process.argv[3] || require("node:url").pathToFileURL(path.resolve("
       const errors = [];
       p.on("pageerror", e => errors.push(e.message));
       p.on("response", r => {if(r.status()>=400) errors.push(r.url())});
-      const click = s => p.locator(s).click();
+      const click = async s => {
+        await p.locator(".theme-toggle").waitFor();
+        await p.locator(s).click();
+      };
       const menu = async () => {if (!(await p.locator("#sidebar").isVisible())) await click(".menu-toggle")};
       await p.goto(base);
       await click("[data-set-lang=es]");
       await click(".theme-toggle");
-      assert.equal(await p.locator(".theme-toggle").innerText(), "Modo claro");
+      assert.equal(await p.locator(".theme-toggle").innerText(), "Modo oscuro");
       await click(".theme-toggle");
+      for(const slide of await p.locator(".hero:visible .slide").all()){
+        await slide.click();
+        assert.equal(await slide.getAttribute("data-full"),await p.locator(".hero:visible .portada").getAttribute("src"));
+        await p.locator(".hero:visible .portada").evaluate(img=>img.decode());
+      }
       await menu();
       await click(".menu-toggle");
       assert.equal(await p.locator("#sidebar").isVisible(),false);

@@ -31,9 +31,9 @@
   }
 
   function initialMenu() {
-    var visible = !smallScreen.matches;
+    var visible = false;
     try {
-      if (localStorage.getItem("huelva-menu") === "closed") visible = false;
+      visible = !smallScreen.matches && localStorage.getItem("huelva-menu") === "open";
     } catch (error) {}
     showMenu(visible);
   }
@@ -377,67 +377,48 @@
      Theme toggle: light / dark. Follows the system until the reader picks one.
      ------------------------------------------------------------------------ */
 
-  var THEME_KEY = "huelva-theme";
-  var rootEl = document.documentElement;
-  var systemQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  var themeButton = null;
-
-  function isDark() {
-    var explicit = rootEl.getAttribute("data-theme");
-    if (explicit === "dark" || explicit === "light") return explicit === "dark";
-    return Boolean(systemQuery && systemQuery.matches);
-  }
+  var themeButton = document.createElement("button");
+  themeButton.type = "button";
+  themeButton.className = "theme-toggle";
+  document.querySelector(".header-actions").prepend(themeButton);
+  var theme = "dark";
+  try {
+    if (localStorage.getItem("archive-theme") === "light") theme = "light";
+  } catch (error) {}
 
   function renderTheme() {
-    var dark = isDark();
-    if (!themeButton) return;
+    document.documentElement.dataset.theme = theme;
     themeButton.textContent = currentLang === "es"
-      ? (dark ? "Modo claro" : "Modo oscuro")
-      : (dark ? "Light mode" : "Dark mode");
+      ? (theme === "dark" ? "Modo claro" : "Modo oscuro")
+      : (theme === "dark" ? "Light mode" : "Dark mode");
   }
-
-  function setTheme(mode, persist) {
-    rootEl.setAttribute("data-theme", mode);
+  themeButton.addEventListener("click", function () {
+    theme = theme === "dark" ? "light" : "dark";
     renderTheme();
-    if (persist) {
-      try {
-        storedTheme = mode;
-        localStorage.setItem(THEME_KEY, mode);
-      } catch (error) {
-        /* Storage can be blocked; the choice then lasts for this page only. */
-      }
-    }
-  }
+    try { localStorage.setItem("archive-theme", theme); } catch (error) {}
+  });
 
-  var storedTheme = null;
-  try {
-    storedTheme = localStorage.getItem(THEME_KEY);
-  } catch (error) {
-    storedTheme = null;
-  }
-  if (storedTheme === "light" || storedTheme === "dark") {
-    rootEl.setAttribute("data-theme", storedTheme);
-  }
-
-  if (!rootEl.hasAttribute("data-theme")) setTheme(isDark() ? "dark" : "light", false);
-  var headerActions = document.querySelector(".header-actions");
-  if (headerActions) {
-    themeButton = document.createElement("button");
-    themeButton.type = "button";
-    themeButton.className = "theme-toggle";
-    themeButton.addEventListener("click", function () {
-      setTheme(isDark() ? "light" : "dark", true);
-    });
-    headerActions.insertBefore(themeButton, headerActions.querySelector(".lang-switch"));
-    renderTheme();
-    if (systemQuery && systemQuery.addEventListener) {
-      systemQuery.addEventListener("change", function () {
-        if (!storedTheme) {
-          setTheme(systemQuery.matches ? "dark" : "light", false);
-        }
+  // Las dos portadas muestran la misma foto al cambiar de idioma.
+  var covers = document.querySelectorAll(".hero");
+  function selectPhoto(index) {
+    covers.forEach(function (cover) {
+      var slides = cover.querySelectorAll(".slide");
+      var chosen = slides[index];
+      var image = cover.querySelector(".portada");
+      image.src = chosen.dataset.full;
+      image.alt = chosen.getAttribute("aria-label");
+      cover.querySelector(".pie-foto strong").textContent = image.alt;
+      cover.querySelector(".pie-foto span").textContent = "0" + (index + 1) + " / 0" + slides.length;
+      slides.forEach(function (slide, i) {
+        slide.setAttribute("aria-pressed", String(i === index));
       });
-    }
+    });
   }
+  covers.forEach(function (cover) {
+    cover.querySelectorAll(".slide").forEach(function (button, index) {
+      button.addEventListener("click", function () { selectPhoto(index); });
+    });
+  });
 
   var documents = document.querySelector(".documents");
   if (documents.querySelector("[aria-current]")) documents.open = true;
