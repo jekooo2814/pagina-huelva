@@ -272,6 +272,7 @@
 
   function applyLanguage(lang, persist) {
     currentLang = lang === "es" ? "es" : "en";
+    if (themeButton) themeButton.textContent = currentLang === "es" ? "Modo oscuro" : "Dark mode";
     document.documentElement.lang = currentLang;
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-lang-block]"), function (el) {
@@ -407,10 +408,7 @@
     themeButton.setAttribute("data-aria-en", "Dark theme");
     themeButton.setAttribute("data-aria-es", "Tema oscuro");
     themeButton.setAttribute("aria-label", "Dark theme");
-    themeButton.innerHTML =
-      '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">' +
-      '<circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
-      '<path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg>';
+    themeButton.textContent = currentLang === "es" ? "Modo oscuro" : "Dark mode";
     themeButton.addEventListener("click", function () {
       setTheme(isDark() ? "light" : "dark", true);
     });

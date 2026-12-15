@@ -145,7 +145,7 @@ STRINGS = {
         "rights": "Rights",
         "rights_text": "The text and photographs belong to their respective authors. This digital edition does not alter the original content and links each image back to its Flickr page.",
         "technical": "Technical note",
-        "technical_text": "Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Inter and Fraunces.",
+        "technical_text": "Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Arial and Georgia.",
         "download_en": "Original English text (PDF)",
         "download_es": "Original Spanish text (PDF)",
         "download_ill": "Illustrations sheet (PDF)",
@@ -223,7 +223,7 @@ STRINGS = {
         "rights": "Derechos",
         "rights_text": "El texto y las fotografías pertenecen a sus autores. Esta edición digital no altera el contenido original y remite a la colección de Flickr para cada imagen.",
         "technical": "Nota técnica",
-        "technical_text": "Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Inter y Fraunces.",
+        "technical_text": "Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Arial y Georgia.",
         "download_en": "Texto original en inglés (PDF)",
         "download_es": "Texto original en español (PDF)",
         "download_ill": "Hoja de ilustraciones (PDF)",
@@ -236,7 +236,6 @@ STRINGS = {
 }
 
 
-BRAND_MARK = '<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><g stroke="#fbf3e6" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M5 15h22"/><path d="M8 15v8M13 15v8M19 15v8M24 15v8"/><path d="M9 15l2.5-5h2M20 15l2.5-5h-2"/></g><path d="M4 26.5c3 1.4 5 1.4 8 0s5-1.4 8 0 5 1.4 8 0" stroke="#fbf3e6" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".75"/></svg>'
 
 
 def t(lang, key):
@@ -415,7 +414,7 @@ def base_head(title_en, title_es, desc_en, desc_es):
 <title>{esc(title_en)}</title>
 <meta name="description" content="{esc(desc_en)}">
 <meta name="author" content="Michael Mason">
-<meta name="theme-color" content="#f4eee3">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title_en)}">
@@ -423,8 +422,6 @@ def base_head(title_en, title_es, desc_en, desc_es):
 <meta property="og:image" content="assets/img/og-cover.jpg">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>(function(){{try{{var t=localStorage.getItem("huelva-theme");if(t==="light"||t==="dark"){{document.documentElement.setAttribute("data-theme",t);}}}}catch(e){{}}}})();</script>
 <script defer src="assets/js/site.js"></script>
@@ -440,8 +437,8 @@ def lang_block(lang, inner, hidden=False):
 def page_shell(active, title_en, title_es, desc_en, desc_es, main_html, progress=False):
     return base_head(title_en, title_es, desc_en, desc_es) + f"""
 <header>
-  <a class="brand" href="index.html">{BRAND_MARK} Huelva</a>
-  <button class="menu-toggle" aria-controls="mobile-menu" aria-expanded="false">☰ {bi("Menu","Menú")}</button>
+  <a class="brand" href="index.html">Huelva</a>
+  <button class="menu-toggle" aria-controls="mobile-menu" aria-expanded="false">{bi("Menu","Menú")}</button>
   <nav class="header-nav mobile-menu" id="mobile-menu">
     <a href="index.html">{bk("home")}</a>
     <a href="index.html#contents-en" data-home-contents>{bk("contents")}</a>
@@ -466,7 +463,7 @@ def page_shell(active, title_en, title_es, desc_en, desc_es, main_html, progress
 </main>
 <footer>
   © Michael Mason · <a href="index.html#contents-en" data-home-contents>{bk("contents")}</a>
-  <a href="#top">↑ {bk("top")}</a>
+  <a href="#top">{bk("top")}</a>
 </footer>
 </body>
 </html>
@@ -589,7 +586,7 @@ def chapter_version(lang, content, albums, index):
         caption = (photo.get("title") or "").strip() or album.get("title", "")
         figure = f"""<figure class="chapter-figure">
   <img src="{esc(photo['full'])}" alt="{esc(caption)} — {esc(album.get('title', ''))}" decoding="async">
-  <figcaption><span>{esc(caption)}</span><a href="illustrations.html">{esc(album.get('title', ''))} · {t(lang, 'illustrations')} →</a></figcaption>
+  <figcaption><span>{esc(caption)}</span><a href="illustrations.html">{esc(album.get('title', ''))} · {t(lang, 'illustrations')}</a></figcaption>
 </figure>"""
     else:
         figure = ""
@@ -614,11 +611,11 @@ def chapter_version(lang, content, albums, index):
 
 <nav class="chapter-nav" aria-label="{t(lang, 'toc')}">
   <a class="prev" href="{prev_href}">
-    <span class="label">← {t(lang, 'previous')}</span>
+    <span class="label">{t(lang, 'previous')}</span>
     <span class="title">{esc(prev_title)}</span>
   </a>
   <a class="next" href="{next_href}">
-    <span class="label">{t(lang, 'next')} →</span>
+    <span class="label">{t(lang, 'next')}</span>
     <span class="title">{esc(next_title)}</span>
   </a>
 </nav>"""
@@ -698,16 +695,16 @@ def illustrations_page(content, albums):
 </div>
 
 <dialog id="lightbox" class="lightbox" aria-label="{t('en', 'illustrations')} / {t('es', 'illustrations')}">
-  <button class="lightbox__close" type="button" data-aria-en="Close" data-aria-es="Cerrar" aria-label="Close">×</button>
-  <button class="lightbox__prev" type="button" data-aria-en="Previous photograph" data-aria-es="Fotografía anterior" aria-label="Previous photograph">←</button>
+  <button class="lightbox__close" type="button" data-aria-en="Close" data-aria-es="Cerrar" aria-label="Close">{bi("Close", "Cerrar")}</button>
+  <button class="lightbox__prev" type="button" data-aria-en="Previous photograph" data-aria-es="Fotografía anterior" aria-label="Previous photograph">{bk("previous")}</button>
   <figure class="lightbox__figure">
     <div class="lightbox__img-wrap"><img id="lightbox-img" alt=""></div>
     <figcaption class="lightbox__cap">
       <span><strong id="lightbox-title"></strong> · <span id="lightbox-album"></span></span>
-      <a id="lightbox-link" href="#" target="_blank" rel="noopener">{bi(esc(t('en', 'open_flickr')), esc(t('es', 'open_flickr')))} ↗</a>
+      <a id="lightbox-link" href="#" target="_blank" rel="noopener">{bi(esc(t('en', 'open_flickr')), esc(t('es', 'open_flickr')))}</a>
     </figcaption>
   </figure>
-  <button class="lightbox__next" type="button" data-aria-en="Next photograph" data-aria-es="Fotografía siguiente" aria-label="Next photograph">→</button>
+  <button class="lightbox__next" type="button" data-aria-en="Next photograph" data-aria-es="Fotografía siguiente" aria-label="Next photograph">{bk("next")}</button>
 </dialog>"""
 
     title_en = f"{t('en', 'illustrations')} — {LANGS['en']['book_short']}"
@@ -857,7 +854,7 @@ def credits_version(lang):
     <section class="credit-card">
       <h2>{t(lang, 'photography')}</h2>
       <p>{t(lang, 'photography_text')}</p>
-      <p><a href="https://www.flickr.com/photos/badlands_me_uk" target="_blank" rel="noopener">www.flickr.com/photos/badlands_me_uk ↗</a></p>
+      <p><a href="https://www.flickr.com/photos/badlands_me_uk" target="_blank" rel="noopener">www.flickr.com/photos/badlands_me_uk</a></p>
     </section>
     <section class="credit-card">
       <h2>{t(lang, 'source_docs')}</h2>
