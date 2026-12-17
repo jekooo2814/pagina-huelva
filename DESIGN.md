@@ -1,5 +1,5 @@
 # Archivo de Huelva
 
-Use a light museum archive layout: white paper, navy headings, blue links and pale blue section backgrounds. Keep captions next to uncropped photographs. Place the cover text beside the photograph on wide screens and above it on phones. Dark mode uses the same layout with reversed contrast.
+Use a quiet documentary layout: white paper, dark blue-grey text, pale blue-grey panels and blue links. The front page places the photograph on the left and the title, contents and preface on the right; on narrower screens they stack in that reading order. Dark mode uses the same layout with reversed contrast.
 
-Use Fraunces for headings, Source Serif 4 for reading and Inter for navigation and captions. Keep long passages in a single column. Shared styles and colour variables live in `assets/css/site.css`.
+Chapter pages follow the original PDFs: a plain title and a single column of text, without chapter illustrations or reading-time badges. Use Fraunces for headings, Source Serif 4 for reading and Inter for navigation and captions. Keep shared colours and layout in `assets/css/site.css`.

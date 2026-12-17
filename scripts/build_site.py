@@ -125,28 +125,28 @@ STRINGS = {
         "bibliography": "Bibliography",
         "glossary": "Glossary",
         "illustrations": "Illustrations",
-        "search_glossary": "Search by term or definition…",
+        "search_glossary": "Search the glossary",
         "all": "All",
         "showing": "Showing",
         "of": "of",
         "entries": "entries",
         "no_results": "No entries match your search.",
         "bib_lead": "Sources cited in the original text.",
-        "source_note": "The spelling and order of the original bibliography have been retained.",
-        "gallery_note": "The original collection mentions 477 photographs across fourteen albums. This edition shows the photographs publicly available on Flickr at the time of creation.",
-        "credits_lead": "Information about the work, the source documents and the photographs in this digital edition.",
+        "source_note": "",
+        "gallery_note": "",
+        "credits_lead": "Michael Mason’s text in English and Spanish, with the original PDFs and photographs.",
         "author": "Author",
-        "author_text": "Michael Mason. Original text in English and Spanish.",
-        "digital_edition": "Digital edition",
-        "digital_edition_text": "Complete transcription of both versions of the project, chapter by chapter, with bilingual navigation, glossary and photographic gallery.",
+        "author_text": "Michael Mason.",
+        "digital_edition": "Web edition",
+        "digital_edition_text": "English and Spanish texts, chapter by chapter, with glossary and photographs.",
         "photography": "Photographs",
-        "photography_text": "Michael Mason · Badlands.me.uk Photography. The images come from his public Flickr collection and retain a link to each original photo page.",
+        "photography_text": "Michael Mason · Badlands.me.uk Photography. Public Flickr collection.",
         "source_docs": "Source documents",
-        "source_docs_text": "The three original PDFs are included for reference and download.",
+        "source_docs_text": "Original PDFs:",
         "rights": "Rights",
-        "rights_text": "The text and photographs belong to their respective authors. This digital edition does not alter the original content and links each image back to its Flickr page.",
-        "technical": "Technical note",
-        "technical_text": "Static HTML, CSS and JavaScript site, with no cookies or analytics. Fonts: Fraunces, Inter and Source Serif 4.",
+        "rights_text": "Text and photographs © Michael Mason.",
+        "technical": "Site",
+        "technical_text": "Static HTML, CSS and JavaScript. No cookies or analytics.",
         "download_en": "Original English text (PDF)",
         "download_es": "Original Spanish text (PDF)",
         "download_ill": "Illustrations sheet (PDF)",
@@ -203,28 +203,28 @@ STRINGS = {
         "bibliography": "Bibliografía",
         "glossary": "Glosario",
         "illustrations": "Ilustraciones",
-        "search_glossary": "Buscar por término o definición…",
+        "search_glossary": "Buscar en el glosario",
         "all": "Todo",
         "showing": "Mostrando",
         "of": "de",
         "entries": "entradas",
         "no_results": "No hay entradas que coincidan con la búsqueda.",
         "bib_lead": "Fuentes citadas en el texto original.",
-        "source_note": "Se respeta la grafía y el orden de la bibliografía del documento.",
-        "gallery_note": "La colección original menciona 477 fotografías en catorce álbumes. Esta edición muestra las fotografías disponibles públicamente en Flickr en el momento de su creación.",
-        "credits_lead": "Información sobre la obra, los documentos de origen y las fotografías de esta edición digital.",
+        "source_note": "",
+        "gallery_note": "",
+        "credits_lead": "Textos de Michael Mason en inglés y español, con los PDF originales y las fotografías.",
         "author": "Autor",
-        "author_text": "Michael Mason. Texto original en español e inglés.",
-        "digital_edition": "Edición digital",
-        "digital_edition_text": "Transcripción íntegra de las dos versiones del proyecto, capítulo a capítulo, con navegación bilingüe, glosario y galería fotográfica.",
+        "author_text": "Michael Mason.",
+        "digital_edition": "Edición web",
+        "digital_edition_text": "Textos en inglés y español, capítulo a capítulo, con glosario y fotografías.",
         "photography": "Fotografías",
-        "photography_text": "Michael Mason · Badlands.me.uk Photography. Las imágenes proceden de su colección pública de Flickr y conservan el enlace a la ficha original de cada fotografía.",
+        "photography_text": "Michael Mason · Badlands.me.uk Photography. Colección pública de Flickr.",
         "source_docs": "Documentos de origen",
-        "source_docs_text": "Los tres PDF originales se incluyen para consulta y descarga.",
+        "source_docs_text": "PDF originales:",
         "rights": "Derechos",
-        "rights_text": "El texto y las fotografías pertenecen a sus autores. Esta edición digital no altera el contenido original y remite a la colección de Flickr para cada imagen.",
-        "technical": "Nota técnica",
-        "technical_text": "Sitio estático en HTML, CSS y JavaScript, sin cookies ni analítica. Fuentes: Fraunces, Inter y Source Serif 4.",
+        "rights_text": "Texto y fotografías © Michael Mason.",
+        "technical": "Sitio",
+        "technical_text": "HTML, CSS y JavaScript estáticos. Sin cookies ni analítica.",
         "download_en": "Texto original en inglés (PDF)",
         "download_es": "Texto original en español (PDF)",
         "download_ill": "Hoja de ilustraciones (PDF)",
@@ -442,22 +442,23 @@ def page_shell(active, title_en, title_es, desc_en, desc_es, main_html):
         f'{bi(esc(p["short_en"]), esc(p["short_es"]))}</a>'
         for p in PAGE_DEFS
     )
-    return base_head(title_en, title_es, desc_en, desc_es) + f"""
-<div class="navbar">
+    return base_head(title_en, title_es, desc_en, desc_es).replace('data-description-es=', f'data-page="{active}" data-description-es=') + f"""
+<header class="navbar">
+  <a class="inicio" href="index.html">Huelva <span>1866–1945</span></a>
   <button class="menu-toggle" aria-controls="sidebar" aria-expanded="false">
-  <span class="open-label">{bi("Show index", "Ver índice")}</span>
-  <span class="close-label">{bi("Hide index", "Ocultar índice")}</span>
+  <span class="open-label">{bi("Index", "Índice")}</span>
+  <span class="close-label">{bi("Close", "Cerrar")}</span>
   </button>
-  <a class="inicio" href="index.html">{bi("Home", "Inicio")}</a>
   <a class="fotos" href="illustrations.html">{bi("Photographs","Fotografías")}</a>
   <a class="archivo" href="credits.html">{bi("Documents","Documentos")}</a>
+  <a class="archivo" href="glossary.html">{bk('glossary')}</a>
   <div class="header-actions">
     <span class="lang-switch">
       <button data-set-lang="en">EN</button>
       <button data-set-lang="es">ES</button>
     </span>
   </div>
-</div>
+</header>
 <aside id="sidebar">
   <div class="titulo-bloque">{bk("contents")}</div>
   <nav class="header-nav">
@@ -480,8 +481,13 @@ def page_shell(active, title_en, title_es, desc_en, desc_es, main_html):
 {main_html}
 </main>
 <footer>
-  © Michael Mason · <a href="index.html#contents-en" data-home-contents>{bk("contents")}</a>
-
+  <div>© Michael Mason</div>
+  <nav>
+    <a href="index.html#contents-en" data-home-contents>{bk("contents")}</a>
+    <a href="bibliography.html">{bk('bibliography')}</a>
+    <a href="illustrations.html">{bi('Photographs', 'Fotografías')}</a>
+    <a href="credits.html">{bi('Credits and PDFs', 'Créditos y PDF')}</a>
+  </nav>
 </footer>
 </body>
 </html>
@@ -552,12 +558,6 @@ def home_version(lang, content, albums):
         f'<li><a href="{p["slug"]}.html">{esc(p[lang])}</a></li>'
         for p in PAGE_DEFS
     )
-    timeline = "".join(
-        f'<li><time>{year}</time> {t(lang, "tl_" + year)}</li>'
-        for year in ("1866", "1873", "1936", "1945")
-    )
-    final = json.loads((BUILD / f"final-{lang}.json").read_text(encoding="utf8"))
-    quote = final[0][2].split(". ")[1] + "."
     photos = {photo["id"]: photo for album in albums for photo in album["photos"]}
     scenes = [
         ("54380861767", "Paisaje minero de Riotinto", "Riotinto mining landscape"),
@@ -575,42 +575,28 @@ def home_version(lang, content, albums):
         f'aria-pressed="{str(i == 0).lower()}"><img src="{thumb}" alt=""></button>'
         for i, (src, thumb, label) in enumerate(slides)
     )
-    return f"""<section class="hero">
+    return f"""<div class="book">
+<div class="presentacion">
+  <h1>{LANGS[lang]['running_title']}</h1>
+  <div class="datos">Michael Mason</div>
+</div>
+<nav id="contents-{lang}" class="indice">
+  <h2>{t(lang, 'contents')}</h2>
+  <ol class="chapters">{chapters}</ol>
+</nav>
+<figure class="hero">
   <img class="portada" src="{cover}" alt="{t(lang, 'cover_alt')}" fetchpriority="high">
-  <div class="presentacion">
-    <h1>{LANGS[lang]['hero_title']}</h1>
-    <p>{t(lang, 'cover_subtitle')}</p>
-    <div class="datos">Michael Mason <span>1866–1945</span></div>
-    <a class="leer" href="introduction.html">{'Comenzar a leer' if lang == 'es' else 'Start reading'}</a>
-  </div>
   <div class="seleccion">
     <div class="pie-foto" aria-live="polite"><span>01 / 05</span> <strong>{t(lang, 'cover_caption')}</strong></div>
     <div class="miniaturas">{thumbnails}</div>
   </div>
-</section>
-<section class="tarjeta">
-  <blockquote>
-    <p>{esc(quote)}</p>
-    <cite><a href="final.html#{lang}-1">{'Prefacio de la edición final' if lang == 'es' else 'Preface to the final edition'}</a></cite>
-  </blockquote>
-</section>
-<section id="contents-{lang}">
-  <h2>{t(lang, 'contents')}</h2>
-  <ol class="chapters">{chapters}</ol>
-</section>
-<section>
+</figure>
+<section class="prefacio">
   <h2>{t(lang, 'preface')}</h2>
   {render_paragraphs(content["preface"])}
   <p><em>Michael Mason</em></p>
 </section>
-<section>
-  <h2>{t(lang, 'timeline')}</h2>
-  <ul class="timeline">{timeline}</ul>
-</section>
-<section>
-  <h2>{t(lang, 'edition_kicker')}</h2>
-  <p>{t(lang, 'edition_text')}</p>
-</section>"""
+</div>"""
 
 
 FINAL_PAGES = {
@@ -657,12 +643,10 @@ def chapter_version(lang, content, albums, index):
 
     <div class="chapter-head__text">
       <h1 class="chapter-title">{esc(page[lang])}</h1>
-      <p class="chapter-meta"><span>{t(lang, 'chapter')} {page['num']}</span><span class="dot" aria-hidden="true"></span><span>{minutes} {t(lang, 'minutes')}</span></p>
+
     </div>
   </div>
 </section>
-
-{figure}
 
 <div class="chapter-layout">
   <article class="article-body" lang="{lang}">
@@ -723,15 +707,6 @@ def illustrations_page(content, albums):
     else:
         gallery_html = f'<p class="glossary-empty">{bk("no_results")}</p>'
 
-    note_en = (
-        "The original collection mentions 477 photographs across fourteen albums. "
-        f"This edition shows {photo_count} of the photographs publicly available on Flickr at the time of creation; colour and black-and-white copies of the same shot appear only once."
-    )
-    note_es = (
-        "La colección original menciona 477 fotografías en catorce álbumes. "
-        f"Esta edición muestra {photo_count} de las fotografías disponibles públicamente en Flickr en el momento de su creación; las copias en color y en blanco y negro de una misma toma aparecen una sola vez."
-    )
-
     head_en = f"""<section class="page-head">
   <div class="page-head__inner">
     <h1>{t('en', 'gallery_title')}</h1>
@@ -755,7 +730,6 @@ def illustrations_page(content, albums):
   {gallery_html}
   {lang_block("en", lead_en)}
   {lang_block("es", lead_es, hidden=True)}
-  <p class="gallery-note">{bi(esc(note_en), esc(note_es))}</p>
 </div>
 
 <dialog id="lightbox" class="lightbox" aria-label="{t('en', 'illustrations')} / {t('es', 'illustrations')}">
@@ -785,19 +759,17 @@ def bibliography_version(lang, content):
     return f"""<section class="page-head">
   <div class="page-head__inner">
     <h1>{t(lang, 'bibliography')}</h1>
-    <p class="lead">{t(lang, 'bib_lead')}</p>
+
   </div>
 </section>
 
 <div class="page-body">
   <div class="narrow">
     <ol class="bibliography">{entries}</ol>
-    <p class="source-note">{t(lang, 'source_note')}</p>
-    <h2>{'Archivos para ampliar la lectura' if lang == 'es' else 'Archives for further reading'}</h2>
-    <p><a href="https://fundacionriotinto.es/areas-de-actividad/">Fundación Río Tinto</a>.
-      {'El Archivo Histórico Minero conserva documentos de las empresas que trabajaron en Riotinto y otras zonas de la Faja Pirítica Ibérica.' if lang == 'es' else 'The mining archive preserves company records from Riotinto and other parts of the Iberian Pyrite Belt.'}</p>
-    <p><a href="https://www.juntadeandalucia.es/cultura/archivos/web_es/contenido?id=61310363-cf2f-11e1-8565-000ae4865a5f&amp;idActivo=&amp;idContArch=b543b490-2f17-11de-8d2f-00e000a6f9bf">Archivo Histórico Provincial de Huelva</a>.
-      {'La colección reúne 217 fotografías de las condiciones de trabajo en Minas de Riotinto y Huelva en 1964.' if lang == 'es' else 'A collection of 217 photographs documents working conditions in Minas de Riotinto and Huelva in 1964.'}</p>
+
+    <h2>{'Archivos' if lang == 'es' else 'Archives'}</h2>
+ <p><a href="https://fundacionriotinto.es/areas-de-actividad/">Fundación Río Tinto · Archivo Histórico Minero</a></p>
+ <p><a href="https://www.juntadeandalucia.es/cultura/archivos/web_es/contenido?id=61310363-cf2f-11e1-8565-000ae4865a5f&amp;idActivo=&amp;idContArch=b543b490-2f17-11de-8d2f-00e000a6f9bf">Archivo Histórico Provincial de Huelva</a></p>
   </div>
 </div>"""
 
@@ -865,7 +837,7 @@ def glossary_version(lang, content):
 <section class="page-head">
   <div class="page-head__inner">
     <h1>{t(lang, 'glossary')}</h1>
-    <p class="lead">{'Términos, personas y lugares citados en el texto original.' if lang == 'es' else 'Terms, people and places mentioned in the original text.'}</p>
+
   </div>
 </section>
 
