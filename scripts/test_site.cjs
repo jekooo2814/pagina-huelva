@@ -18,8 +18,9 @@ const base = process.argv[3] || require("node:url").pathToFileURL(path.resolve("
       const menu = async () => {if (!(await p.locator("#sidebar").isVisible())) await click(".menu-toggle")};
       await p.goto(base);
       await click("[data-set-lang=es]");
-      await click(".theme-toggle");
       assert.equal(await p.locator(".theme-toggle").innerText(), "Modo oscuro");
+      await click(".theme-toggle");
+      assert.equal(await p.locator(".theme-toggle").innerText(), "Modo claro");
       await click(".theme-toggle");
       for(const slide of await p.locator(".hero:visible .slide").all()){
         await slide.click();

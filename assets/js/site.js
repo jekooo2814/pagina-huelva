@@ -381,9 +381,9 @@
   themeButton.type = "button";
   themeButton.className = "theme-toggle";
   document.querySelector(".header-actions").prepend(themeButton);
-  var theme = "dark";
+  var theme = "light";
   try {
-    if (localStorage.getItem("archive-theme") === "light") theme = "light";
+    if (localStorage.getItem("archive-theme") === "dark") theme = "dark";
   } catch (error) {}
 
   function renderTheme() {

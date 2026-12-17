@@ -415,7 +415,7 @@ def base_head(title_en, title_es, desc_en, desc_es):
 <title>{esc(title_en)}</title>
 <meta name="description" content="{esc(desc_en)}">
 <meta name="author" content="Michael Mason">
-<meta name="theme-color" content="#151515">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title_en)}">

@@ -6,7 +6,7 @@ El sitio aparece **en inglés por defecto**. El selector **EN / ES** de la cabec
 
 Incluye el texto íntegro de las dos versiones originales, el prefacio, la bibliografía, el glosario y una galería con las fotografías de la colección pública de Flickr del autor.
 
-La portada permite explorar cinco fotografías de la colección. El fondo carbón es el predeterminado y se puede elegir el modo claro. La web usa una cabecera fija con los controles de idioma y tema, una barra lateral con el índice completo y un apartado desplegable de documentos, una portada con el muelle de Río Tinto y una columna de lectura. El CSS se encuentra en assets/css/site.css.
+La portada permite explorar cinco fotografías de la colección junto al título del libro. El modo claro es el predeterminado. La cabecera fija permite cambiar de idioma, activar el modo oscuro y abrir el índice de capítulos y documentos. El CSS se encuentra en assets/css/site.css.
 
 La edición anterior se mantiene por capítulos. En **Edición final** se pueden leer las versiones finales en inglés y español, y en **Proyecto** se incluyen las notas y enlaces del tercer PDF. Los textos se generan desde build/final-*.json y los PDF se guardan en assets/docs/.
 
@@ -34,7 +34,7 @@ consulta/                  Galería, bibliografía, glosario, créditos, edició
 abrir-sitio.bat            Inicia el servidor local en Windows y abre el navegador
 
 assets/
-  css/site.css             Diseño del archivo y modo claro
+  css/site.css             Diseño del archivo y modo oscuro
   css/fonts.css            Tipografías locales
   fonts/                   Fraunces, Source Serif 4 e Inter (OFL)
   js/site.js               Cambio de idioma, navegación, filtros y visor
